@@ -616,6 +616,17 @@
 /** Mobile View */
 @media screen and (max-width: 486px){
 
+    /** Home Number Counter */
+    .home_number_counter_main_section{
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 50px 0px;
+        height: auto;
+
+    }
+
     /** Home Inner Number Counter */
     .home_number_counter_main_section > .inner_number_counter_section{
 
