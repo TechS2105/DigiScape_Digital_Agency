@@ -1,0 +1,446 @@
+* {
+
+    box-sizing: border-box;
+
+}
+
+header{
+
+    background-color: var(--color12);
+    corner-shape: round;
+    border-radius: 50px;
+    width: 100%;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    overflow: hidden;
+    position: sticky;
+    top: 10px;
+    overflow: hidden;
+    z-index: 9;
+
+}
+
+/** Logo */
+header > .logo{
+
+    width: 60%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.logo > h1{
+
+    color: var(--color15);
+    font-size: 40px;
+    font-family: var(--font1);
+    letter-spacing: 2px;
+    cursor: pointer;
+
+}
+
+header > .social_icon, .nav_menu{
+
+    width: 20%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/** Social Icon */
+header > .social_icon{
+
+    gap: 20px;
+
+}
+
+header .social_icon > i{
+
+    color: var(--color15);
+    font-size: 20px;
+    cursor: pointer;
+
+}
+
+/** Nav Menu Icon Box */
+header > .nav_menu{
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+}
+
+header .nav_menu > .inner_nav_box{
+
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+   margin-right: 50px;
+   cursor: pointer;
+
+}
+
+/** Nav Icon */
+.inner_nav_box > span{
+
+    width: 50px;
+    height: 2px;
+    background-color: var(--color15);
+    border-radius: 50px;
+    transition: all 1s ease;
+
+}
+
+.inner_nav_box > span:nth-child(2){
+
+    width: 30px;
+    height: 2px;
+    transition: all 0.8s ease;
+
+}
+
+.inner_nav_box > span:nth-child(3){
+
+    width: 50px;
+    height: 2px;
+    transition: all 1s ease;
+
+}
+
+.inner_nav_box > span:nth-child(1).first_span{
+
+    transform: rotate(-50deg) translate(-15px, 5px);
+    transition: all 1s ease;
+
+}
+
+.inner_nav_box > span:nth-child(2).second_span{
+
+    transform: translateX(100px);
+    opacity: 0;
+    transition: all 1s ease;
+
+}
+
+.inner_nav_box > span:nth-child(3).third_span{
+
+    transform: rotate(50deg) translate(-15px, -5px);
+    transition: all 1s ease;
+
+}
+
+/** Home Bottom Nav Menu Bar */
+header > .nav_menus{
+
+    position: fixed;
+    z-index: 99;
+    bottom: 0px;
+    width: 100%;
+    height: 5rem;
+    background-color: #faf5ec51;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+}
+
+header .nav_menus > .inner_nav_menus_box{
+
+    width: 80%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(0px);
+    transition: all 1s ease;
+
+}
+
+/** Toggle Nav Menu Box */
+header .nav_menus > .inner_nav_menus_box.toggle_desktop_nav{
+
+    transform: translateY(500px);
+    transition: all 1s ease 1.5s;
+
+}
+
+.inner_nav_menus_box nav > ul{
+
+    display: flex;
+    list-style-type: none;
+    gap: 50px;
+
+}
+
+.inner_nav_menus_box ul > li{
+
+    font-size: 15px;
+    text-transform: uppercase;
+    font-family: var(--font2);
+    letter-spacing: 2px;
+
+}
+
+.inner_nav_menus_box ul li > a{
+
+    text-decoration: none;
+    color: var(--color2);
+    display: inline-flex;
+    gap: 10px;
+    transition: all 0.8s ease;
+    position: relative;
+
+}
+
+.inner_nav_menus_box ul li > a:hover{
+
+    transform: scale(1.1) translateY(0px);
+
+}
+
+.inner_nav_menus_box ul li > a::before{
+
+    position: absolute;
+    top: 30px;
+    content: "";
+    background-color: var(--color1);
+    width: 0%;
+    height: 1px;
+    transform: translate(50%, 50%) scaleX(0);
+    transition: all 0.8s ease;
+
+}
+
+.inner_nav_menus_box ul li > a:hover::before{
+
+    transform: scaleX(1);
+    width: 100%;
+
+}
+
+/** Hide Mobile Nav Menu Section */
+.mobile_nav_menu{
+
+    display: none;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 480px){
+
+    /** Header */
+    header{
+
+        height: 4rem;
+
+    }
+
+    /** Bottom Nav Menu Bar */
+    header .nav_menus{
+
+        display: none;
+
+    }
+
+    /** Social Icon */
+    header > .social_icon{
+
+        display: none;
+
+    }
+
+    /** Logo Icon */
+    header > .logo{
+
+        justify-content: flex-start;
+        width: 50%;
+
+    }
+
+    .logo > h1{
+
+        font-size: 20px;
+        margin-left: 20px;
+
+    }
+
+    /** Nav Menu Box */
+    header > .nav_menu{
+
+        width: 50%;
+
+    }
+
+    /** Nav Icon */
+    header .nav_menu > .inner_nav_box{
+
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        margin-right: 20px;
+
+    }
+
+    .inner_nav_box > span:nth-child(1){
+
+        width: 50px;
+
+    }
+
+    .inner_nav_box > span:nth-child(2){
+
+        width: 40px;
+
+    }
+
+    .inner_nav_box > span:nth-child(3){
+
+        width: 30px;
+
+    }
+
+    /** Mobile Nav Menu */
+    header > .mobile_nav_menu{
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #f4f3ed58;
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+    }
+
+    header .mobile_nav_menu > .mobile_inner_nav_menu{
+
+        width: 90%;
+        height: 100%;
+        margin-left: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+    }
+
+    .mobile_inner_nav_menu > nav{
+
+        width: 100%;
+        height: 85%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+        gap: 50px;
+
+    }
+
+    .mobile_inner_nav_menu nav > ul{
+
+        width: 100%;
+        list-style-type: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 1.5em;
+
+    }
+
+    .mobile_inner_nav_menu nav ul > li{
+
+        width: 100%;
+
+    }
+
+    .mobile_inner_nav_menu nav ul li > a{
+
+        width: 100%;
+        text-decoration: none;
+        color: var(--color1);
+        font-size: 1.8em;
+        font-family: var(--font1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+
+    }
+
+    .mobile_inner_nav_menu nav ul li a > i{
+
+        transform: rotate(-50deg);
+
+    }
+
+    /** Social Icon Box */
+    .mobile_inner_nav_menu nav > ol{
+
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        list-style-type: none;
+        gap: 10px;
+        margin-left: -15px;
+
+    }
+
+    .mobile_inner_nav_menu nav ol > li{
+
+        color: var(--color2);
+
+    }
+
+    .mobile_inner_nav_menu nav ol li > a{
+
+        width: 100%;
+        display: inline-flex;
+        text-decoration: none;
+        color: var(--color1);
+        font-size: 1.3em;
+        font-family: var(--font1);
+        letter-spacing: 1px;
+        gap: 10px;
+
+    }
+
+    /** Mobile Nav Close Icon */
+    .mobile_inner_nav_menu nav > .mobile_nav_close_icon{
+
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .mobile_nav_close_icon > i{
+
+        font-size: 50px;
+        margin-left: -10px;
+
+    }
+
+}

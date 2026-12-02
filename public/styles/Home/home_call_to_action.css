@@ -1,0 +1,225 @@
+/** Home Call To Action Section */
+.home_call_to_action_section{
+
+    margin-top: 20px;
+    width: 100%;
+    height: 40rem;
+    border-top-left-radius: 80px;
+    border-bottom-right-radius: 80px;
+    border-top-right-radius: 80px;
+    border-bottom-left-radius: 80px;
+    corner-shape: bevel;
+    box-shadow: 5px 15px 10px #0b10202b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../../images/Call\ to\ Action\ Image/Discuss Your Digital Project.png');
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/** Home Call To Action Overlay */
+.home_call_to_action_section > .home_call_to_action_overlay{
+
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(-200deg, #b8a3ff8b 50%, #0b10205d);
+
+}
+
+/** Home Call To Action Button */
+.home_call_to_action_section .home_call_to_action_button > button{
+
+    position: absolute;
+    left: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 60px;
+    background-color: var(--color30);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-family: var(--font1);
+    letter-spacing: 1px;
+
+}
+
+/** Home Call To Action Button Icon */
+.home_call_to_action_section .home_call_to_action_button button > i{
+
+    font-size: 25px;
+    color: var(--color3);
+
+}
+
+/** Mobile CTA Main Section */
+.responsive_home_call_to_action_section{
+
+    display: none;
+
+}
+
+/** Tablet CTA Main Section */
+.new_responsive_home_call_to_action_section{
+
+    display: none;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** Home CTA Main Section */
+    .home_call_to_action_section{
+
+        display: none;
+
+    }
+
+    /** Home CTA Mobile Section */
+    .responsive_home_call_to_action_section{
+
+        display: none;
+
+    }
+
+    /** Home Tablet View CTA Section */
+    .new_responsive_home_call_to_action_section{
+
+        width: 100%;
+        height: 40rem;
+        border-radius: 50px;
+        corner-shape: bevel;
+        margin-top: 20px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+    }
+
+    /** Home CTA Image Section */
+    .new_responsive_home_call_to_action_section > .new_reponsive_cta_image_section{
+
+        position: absolute;
+        overflow: hidden;
+
+    }
+
+    .new_reponsive_cta_image_section > img{
+
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 480px){
+
+    /** CTA Main section */
+    .home_call_to_action_section{
+
+       display: none;
+
+    }
+
+    /** Mobile CTA Main Section */
+    .responsive_home_call_to_action_section{
+
+        width: 100%;
+        height: 40rem;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 30px;
+        corner-shape: bevel;
+        position: relative;
+
+    }
+
+    /** Mobile CTA Image Section */
+    .responsive_home_call_to_action_section > .call_to_action_image{
+
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+
+    }
+
+    .call_to_action_image > img{
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+    }
+
+    /** Mobile Button Section */
+    .responsive_home_call_to_action_section > .call_to_action_button_section{
+
+        position: absolute;
+        bottom: 30px;
+        width: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .call_to_action_button_section > button{
+
+        width: 250px;
+        height: 40px;
+        border-radius: 50px;
+        border: none;
+        background-color: var(--color3);
+        color: var(--color30);
+        font-family: var(--font12);
+        letter-spacing: 0.5px;
+        font-size: 15px;
+        cursor: pointer;
+
+    }
+
+    .call_to_action_button_section button > i{
+
+        transform: rotate(-50deg);
+
+    }
+
+    /** Tablet View CTA Section */
+    .new_responsive_home_call_to_action_section{
+
+        display: none;
+
+    }
+
+}
+
+
+

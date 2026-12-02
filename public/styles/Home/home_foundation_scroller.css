@@ -1,0 +1,105 @@
+/** Home Foundation Horizontal Scroller */
+.home_foundation_scroller_section{
+
+    width: 100%;
+    height: 10rem;
+    margin-top: 20px;
+    border-radius: 50px;
+    corner-shape: round;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/** Home Inner Foundation Scroller */
+.home_foundation_scroller_section > .inner_foundation_scroller{
+
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 50px;
+
+}
+
+/** Home Foundation Scroller Section */
+.home_foundation_scroller_section .inner_foundation_scroller > ul{
+
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    animation: foundation_scroller 20s linear infinite;
+
+}
+
+@keyframes foundation_scroller {
+
+    from{
+
+        transform: translateX(0%);
+
+    }to{
+
+        transform: translate(-100%);
+
+    }
+    
+}
+
+.home_foundation_scroller_section .inner_foundation_scroller ul > li{
+
+    display: inline-flex;
+    align-items: center;
+    gap: 50px;
+    font-family: var(--font8);
+    text-transform: uppercase;
+    font-size: 10rem;
+    font-style: italic;
+    margin: 0px 50px 0px 0px;
+    letter-spacing: 5px;
+    text-shadow: 10px 10px 5px #0b102036;
+
+}
+
+.home_foundation_scroller_section .inner_foundation_scroller ul li > i{
+
+    font-size: 6rem;
+    color: var(--color3);
+    text-shadow: none;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 786px) and (max-width: 1440px){
+
+    
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 480px){
+
+    /** Foundation Scroller */
+    .home_foundation_scroller_section {
+
+        height: 5rem;
+        border-radius: 50px;
+        corner-shape: round;
+
+    }
+
+    .home_foundation_scroller_section .inner_foundation_scroller ul > li{
+
+        font-size: 150px;
+
+    }
+
+    .home_foundation_scroller_section .inner_foundation_scroller ul li > i{
+
+        font-size: 4rem;
+
+    }
+
+}

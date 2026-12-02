@@ -1,0 +1,18 @@
+/** Home Timeline Main Section */
+.timeline_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-bottom: 500px;
+
+}
+
+/** Inner Timeline Section */
+.timeline_main_section > .inner_timeline_main_section{
+
+    width: 100%;
+    height: 50rem;
+    background-color: black;
+
+}
+

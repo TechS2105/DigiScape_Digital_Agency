@@ -1,0 +1,1009 @@
+/** Our Mission Vision Main Section */
+.our_mission_vision_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 0px 0px 0px;
+
+}
+
+/** Mission Vision Inner Section */
+.our_mission_vision_main_section > .mission_vision_inner_section{
+
+    width: 100%;
+    height: 100%;
+
+}
+
+/** Title Section */
+.mission_vision_inner_section > .mission_vision_title_section{
+
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 20px;
+
+}
+
+.mission_vision_title_section > span{
+
+    font-size: 20px;
+    font-family: var(--font16);
+    text-transform: uppercase;
+
+}
+
+.mission_vision_title_section span > i{
+
+    color: var(--color3);
+
+}
+
+.mission_vision_title_section > h2{
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+
+}
+
+.mission_vision_title_section h2 > span:nth-child(1){
+
+    font-size: 100px;
+    font-family: var(--font3);
+
+}
+
+.mission_vision_title_section h2 > span:nth-child(2){
+
+    font-size: 80px;
+    font-family: var(--font1);
+
+}
+
+.mission_vision_title_section > p{
+
+    font-family: var(--font10);
+    width: 800px;
+
+}
+
+/** Horizontal Scroller */
+.mission_vision_title_section > .mission_vision_scroller{
+
+    width: 450px;
+    background-color: var(--color4);
+    height: 2rem;
+
+}
+
+.mission_vision_scroller > ul{
+
+    width: 100%;
+    height: 100%;
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+.mission_vision_scroller ul > i{
+
+    color: var(--color15);
+
+}
+
+.mission_vision_scroller ul > li{
+
+    color: var(--color15);
+    font-family: var(--font1);
+    letter-spacing: 1px;
+
+}
+
+/** Mission Vision Card Section */
+.mission_vision_inner_section > .mission_vision_card_section{
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    gap: 20px;
+
+}
+
+/** Mission Card */
+.mission_vision_card_section > .mission_card{
+
+    width: 50%;
+    height: 40rem;
+    background-color: var(--color30);
+    border-radius: 50px;
+    corner-shape: bevel;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    position: relative;
+
+}
+
+.mission_vision_card_section .mission_card > .inner_mission_card{
+
+    margin-left: 20px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    background-color: var(--color30);
+    position: absolute;
+    z-index: 5;
+
+}
+
+.mission_vision_card_section .mission_card .inner_mission_card > h3{
+
+    font-size: 150px;
+    color: var(--color4);
+    font-family: var(--font3);
+    position: relative;
+    width: 100px;
+    line-height: 150px;
+    text-transform: uppercase;
+
+}
+
+.mission_card .inner_mission_card > button{
+
+    width: 300px;
+    height: 50px;
+    border: 1px solid var(--color3);
+    background-color: transparent;
+    color: var(--color3);
+    border-radius: 50px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    font-family: var(--font16);
+    cursor: pointer;
+
+}
+
+.mission_card .inner_mission_card button > i{
+
+    font-size: 20px;
+
+} 
+
+.mission_vision_card_section .mission_card .inner_mission_card > h3::after{
+
+    position: absolute;
+    top: 150px;
+    left: 5px;
+    content: "";
+    width: 200px;
+    height: 3px;
+    background-color: var(--color4);
+
+}
+
+/** Mission Card Details Content */
+.mission_card > .mission_card_details{
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: absolute;
+
+}
+
+/** Inner Mission Card Details */
+.mission_card_details > .inner_mission_card_details{
+
+    margin-left: 20px;
+    overflow: hidden;
+
+}
+
+.inner_mission_card_details > h4{
+
+    font-size: 30px;
+    font-family: var(--font16);
+    width: 600px;
+    line-height: 35px;
+    margin-bottom: 20px;
+    position: relative;
+
+}
+
+.inner_mission_card_details > h4::after{
+
+    position: absolute;
+    top: 75px;
+    left: 0;
+    content: "";
+    width: 80px;
+    height: 2px;
+    background-color: var(--color3);
+
+}
+
+.inner_mission_card_details > p{
+
+    width: 650px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-family: var(--font10);
+
+}
+
+/** Mission Key Pillars */
+.mission_card_details > .inner_mission_key_pillars{
+
+    margin-left: 20px;
+    margin-top: 20px;
+
+}
+
+.inner_mission_key_pillars > h4{
+
+    font-size: 30px;
+    font-family: var(--font16);
+    position: relative;
+
+}
+
+.inner_mission_key_pillars > h4::after{
+
+    position: absolute;
+    top: 40px;
+    left: 0;
+    content: "";
+    width: 50px;
+    height: 2px;
+    background-color: var(--color3);
+
+}
+
+.inner_mission_key_pillars > ul{
+
+    list-style-type: none;
+    margin-top: 20px;
+
+}
+
+.inner_mission_key_pillars ul > li{
+
+    margin-bottom: 5px;
+    font-family: var(--font10);
+    font-size: 15px;
+
+}
+
+.inner_mission_key_pillars ul li > #point{
+
+    font-weight: bold;
+
+}
+
+/** Vision Card */
+.mission_vision_card_section > .vision_card{
+
+    width: 50%;
+    height: 40rem;
+    background-color: var(--color4);
+    border-radius: 50px;
+    corner-shape: bevel;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    position: relative;
+
+}
+
+.mission_vision_card_section .vision_card > .inner_vision_card{
+
+    margin-left: 20px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: absolute;
+    z-index: 2;
+    background-color: var(--color4);
+
+}
+
+.vision_card .inner_vision_card > h3{
+
+    font-size: 150px;
+    color: var(--color30);
+    font-family: var(--font3);
+    width: 100px;
+    line-height: 150px;
+    text-transform: uppercase;
+    position: relative;
+
+}
+
+.vision_card .inner_vision_card > h3::after{
+
+    position: absolute;
+    top: 150px;
+    left: 0;
+    content: "";
+    width: 200px;
+    height: 3px;
+    background-color: var(--color30);
+
+}
+
+.vision_card .inner_vision_card > button{
+
+    width: 300px;
+    height: 50px;
+    background-color: transparent;
+    border: 1px solid var(--color30);
+    border-radius: 50px;
+    color: var(--color30);
+    cursor: pointer;
+    font-size: 15px;
+    font-family: var(--font16);
+    letter-spacing: 1px;
+
+}
+
+.vision_card .inner_vision_card button > i{
+
+   font-size: 20px;
+
+}
+
+/** Vision Card Details Content */
+.vision_card > .vision_card_details{
+
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: absolute;
+
+}
+
+/** Inner Vission Card Details */
+.vision_card_details > .inner_vision_card_details{
+
+    margin-left: 20px;
+    overflow: hidden;
+
+}
+
+.inner_vision_card_details > h4{
+
+    font-size: 30px;
+    font-family: var(--font16);
+    width: 600px;
+    line-height: 35px;
+    margin-bottom: 20px;
+    position: relative;
+    color: var(--color30);
+
+}
+
+.inner_vision_card_details > h4::after{
+
+    position: absolute;
+    top: 75px;
+    left: 0;
+    content: "";
+    width: 80px;
+    height: 2px;
+    background-color: var(--color30);
+
+}
+
+.inner_vision_card_details > p{
+
+    width: 650px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-family: var(--font10);
+    color: var(--color30);
+
+}
+
+/** Mission Key Pillars */
+.vision_card_details > .inner_vision_key_pillars{
+
+    margin-left: 20px;
+    margin-top: 20px;
+
+}
+
+.inner_vision_key_pillars > h4{
+
+    font-size: 30px;
+    font-family: var(--font16);
+    position: relative;
+    color: var(--color30);
+
+}
+
+.inner_vision_key_pillars > h4::after{
+
+    position: absolute;
+    top: 40px;
+    left: 0;
+    content: "";
+    width: 50px;
+    height: 2px;
+    background-color: var(--color30);
+
+}
+
+.inner_vision_key_pillars > ul{
+
+    list-style-type: none;
+    margin-top: 20px;
+
+}
+
+.inner_vision_key_pillars ul > li{
+
+    margin-bottom: 5px;
+    font-family: var(--font10);
+    font-size: 15px;
+    color: var(--color30);
+
+}
+
+.inner_vision_key_pillars ul li > #point{
+
+    font-weight: bold;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** Mission Vision Title */
+    .our_mission_vision_main_section .mission_vision_inner_section > .mission_vision_title_section{
+
+        gap: 5px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section > span{
+
+        font-size: 2rem;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section > h2{
+
+        width: 100%;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section h2 > span:nth-child(1){
+
+        font-size: 4.7rem;
+        line-height: 50px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section h2 > span:nth-child(2){
+
+        font-size: 4rem;
+        margin-top: 10px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section > p{
+
+        font-size: 1.5rem;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 10px;
+
+    }
+
+    /** Horizontal Scroller Section */
+    .mission_vision_title_section > .mission_vision_scroller{
+
+        width: 35rem;
+        height: 3rem;
+        border-radius: 50px;
+
+    }
+    .mission_vision_scroller ul > li{
+
+        font-size: 20px;
+
+    }
+
+    /** Mission Vision Card Section */
+    .our_mission_vision_main_section .mission_vision_inner_section > .mission_vision_card_section{
+
+        flex-wrap: wrap;
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+
+    }
+
+    /** Mission Card */
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section > .mission_card{
+
+        border-radius: 20px;
+        width: 100%;
+        height: 40rem;
+        position: relative;
+
+    }
+
+    .mission_vision_card_section .mission_card > .inner_mission_card{
+
+        position: absolute;
+        z-index: 5;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section .mission_card .inner_mission_card > h3{
+
+        font-size: 12rem;
+        line-height: 12rem;
+        letter-spacing: 1px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section .mission_card .inner_mission_card > h3::after{
+
+        top: 180px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section .mission_card .inner_mission_card > button{
+
+        margin-top: 30px;
+        gap: 10px;
+        height: 70px;
+        font-size: 25px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color4);
+        width: 500px;
+
+    }
+
+    /** Mission Card Details */
+    .mission_card_details .inner_mission_card_details > h4{
+
+        font-size: 50px;
+        width: 80%;
+        line-height: 50px;
+        margin-bottom: 50px;
+
+    }
+
+    .mission_card_details .inner_mission_card_details > h4::after{
+
+        top: 120px;
+        width: 200px;
+
+    }
+
+    .mission_card_details .inner_mission_card_details > p{
+
+        font-size: 18px;
+        margin-bottom: 5px;
+        width: 100%;
+
+    }
+
+    /** Mission Key Pillars */
+    .mission_card_details .inner_mission_key_pillars > h4{
+
+        font-size: 50px;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars > h4::after{
+
+        top: 70px;
+        width: 250px;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars > ul{
+
+        width: 100%;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars ul > li{
+
+        margin-bottom: 5px;
+        width: 100%;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars ul li > span{
+
+        font-size: 18px;
+
+    }
+
+    /** Vision Card */
+    .mission_vision_card_section > .vision_card{
+
+        width: 100%;
+        height: 40rem;
+        overflow: hidden;
+        border-radius: 20px;
+        position: relative;
+
+    }
+
+    .mission_vision_card_section .vision_card > .inner_vision_card{
+
+        position: absolute;
+        z-index: 5;
+
+    }
+
+    /** Vision Card Title */
+    .mission_vision_card_section .vision_card .inner_vision_card > h3{
+
+        font-size: 12rem;
+        line-height: 12rem;
+        letter-spacing: 1px;
+
+    }
+
+    .mission_vision_card_section .vision_card .inner_vision_card > h3::after{
+
+        top: 180px;
+
+    }
+
+    .mission_vision_card_section .vision_card .inner_vision_card > button{
+
+        margin-top: 30px;
+        gap: 10px;
+        height: 70px;
+        font-size: 25px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color30);
+        width: 500px;
+
+    }
+
+    /** Vision Card Details */
+    .vision_card .vision_card_details .inner_vision_card_details > h4{
+
+        font-size: 50px;
+        width: 80%;
+        line-height: 50px;
+        margin-bottom: 50px;
+
+    }
+
+    .vision_card .vision_card_details .inner_vision_card_details > h4::after{
+
+        top: 120px;
+
+    }    
+
+    .vision_card .vision_card_details .inner_vision_card_details > p{
+
+        font-size: 18px;
+        margin-bottom: 5px;
+        width: 100%;
+
+    }
+
+    /** Vision Pillar */
+    .vision_card_details .inner_vision_key_pillars > h4{
+
+        font-size: 50px;
+
+    }
+
+    .vision_card_details .inner_vision_key_pillars > h4::after{
+
+        top: 70px;
+        width: 250px;
+
+    }
+
+    .vision_card_details .inner_vision_key_pillars ul > li{
+
+        margin-bottom: 5px;
+        font-size: 18px;
+        width: 100%;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 480px){
+
+    /** Mission Vision Title */
+    .our_mission_vision_main_section .mission_vision_inner_section > .mission_vision_title_section{
+
+        gap: 5px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section > span{
+
+        font-size: 15px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section > h2{
+
+        width: 100%;
+        margin-top: 0px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section h2 > span:nth-child(1){
+
+        font-size: 3rem;
+        line-height: 50px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section h2 > span:nth-child(2){
+
+        font-size: 25px;
+        margin-top: 10px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_title_section > p{
+
+        font-size: 13px;
+        width: 100%;
+        margin-top: 10px;
+        margin-bottom: 10px;
+
+    }
+
+    /** Horizontal Scroller Section */
+    .mission_vision_title_section > .mission_vision_scroller{
+
+        width: 330px;
+        border-radius: 50px;
+
+    }
+    .mission_vision_scroller ul > li{
+
+        font-size: 10px;
+
+    }
+
+    /** Mission Vision Card Section */
+    .our_mission_vision_main_section .mission_vision_inner_section > .mission_vision_card_section{
+
+        flex-wrap: wrap;
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+
+    }
+
+    /** Mission Card */
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section > .mission_card{
+
+        border-radius: 20px;
+        width: 100%;
+        height: 40rem;
+        position: relative;
+
+    }
+
+    .mission_vision_card_section .mission_card > .inner_mission_card{
+
+        position: absolute;
+        z-index: 5;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section .mission_card .inner_mission_card > h3{
+
+        font-size: 4.5rem;
+        line-height: 75px;
+        letter-spacing: 1px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section .mission_card .inner_mission_card > h3::after{
+
+        top: 150px;
+
+    }
+
+    .our_mission_vision_main_section .mission_vision_inner_section .mission_vision_card_section .mission_card .inner_mission_card > button{
+
+        margin-top: 50px;
+        gap: 10px;
+        border: none;
+        font-size: 18px;
+        display: inline-flex;
+        justify-content: flex-start;
+        color: var(--color4);
+
+    }
+
+    /** Mission Card Details */
+    .mission_card_details .inner_mission_card_details > h4{
+
+        font-size: 20px;
+        width: 300px;
+        line-height: 20px;
+
+    }
+
+    .mission_card_details .inner_mission_card_details > h4::after{
+
+        top: 50px;
+        width: 40px;
+
+    }
+
+    .mission_card_details .inner_mission_card_details > p{
+
+        font-size: 12px;
+        margin-bottom: 5px;
+        width: 100%;
+
+    }
+
+    /** Mission Key Pillars */
+    .mission_card_details .inner_mission_key_pillars > h4{
+
+        font-size: 20px;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars > h4::after{
+
+        top: 30px;
+        width: 50px;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars > ul{
+
+        width: 100%;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars ul > li{
+
+        margin-bottom: 5px;
+
+    }
+
+    .mission_card_details .inner_mission_key_pillars ul li > span{
+
+        font-size: 13px;
+
+    }
+
+    /** Vision Card */
+    .mission_vision_card_section > .vision_card{
+
+        width: 100%;
+        height: 40rem;
+        overflow: hidden;
+        border-radius: 20px;
+        position: relative;
+
+    }
+
+    .mission_vision_card_section .vision_card > .inner_vision_card{
+
+        position: absolute;
+        z-index: 5;
+
+    }
+
+    /** Vision Card Title */
+    .mission_vision_card_section .vision_card .inner_vision_card > h3{
+
+        font-size: 4.5rem;
+        line-height: 75px;
+        letter-spacing: 1px;
+
+    }
+
+    .mission_vision_card_section .vision_card .inner_vision_card > h3::after{
+
+        top: 150px;
+
+    }
+
+    .mission_vision_card_section .vision_card .inner_vision_card > button{
+
+        margin-top: 50px;
+        gap: 10px;
+        border: none;
+        font-size: 18px;
+        display: inline-flex;
+        justify-content: flex-start;
+        color: var(--color30);
+
+    }
+
+    /** Vision Card Details */
+    .vision_card .vision_card_details .inner_vision_card_details > h4{
+
+        font-size: 20px;
+        width: 340px;
+        line-height: 20px;
+
+    }
+
+    .vision_card .vision_card_details .inner_vision_card_details > h4::after{
+
+        top: 50px;
+
+    }    
+
+    .vision_card .vision_card_details .inner_vision_card_details > p{
+
+       font-size: 12px;
+        margin-bottom: 5px;
+        width: 90%;
+
+    }
+
+    /** Vision Pillar */
+    .vision_card_details .inner_vision_key_pillars > h4{
+
+        font-size: 20px;
+
+    }
+
+    .vision_card_details .inner_vision_key_pillars > h4::after{
+
+        top: 30px;
+
+    }
+
+    .vision_card_details .inner_vision_key_pillars ul > li{
+
+        margin-bottom: 5px;
+        font-size: 12px;
+        width: 90%;
+
+    }
+
+}

@@ -1,0 +1,247 @@
+/** Main Banner Section */
+.main_banner_section{
+
+    width: 100%;
+    height: 85vh;
+    margin-top: 10px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    position: relative;
+
+}
+
+/** Banner Wrapper Section */
+.wrapper_banner_section{
+
+    width: 100%;
+    height: 100%;
+    /* Let Swiper control its display and position */
+
+}
+
+/** Overlay */
+.slider_banner_section > .banner_overlay{
+
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(-180deg, #0b1020a0, #f4f3ed00);
+    position: absolute;
+    z-index: 2;
+
+}
+
+/** Banner Slider */
+.wrapper_banner_section > .slider_banner_section{
+
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex: 0 0 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+}
+
+.slider_banner_section > img{
+
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transition: all 0.8s ease;
+
+}
+
+.slider_banner_section:hover > img{
+
+    transform: scale(1.2) rotate(-2deg);
+    filter: sepia(20%) brightness(50%);
+
+}
+
+/** Banner Slider Inner Section */
+.slider_banner_section > .slider_banner_inner_section{
+
+    margin-left: 20px;
+    position: absolute;
+    z-index: 9999;
+
+}
+
+/** Banner Slider heading */
+.main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > h1{
+
+    font-size: 100px;
+    width: 1200px;
+    font-family: var(--font1);
+    line-height: 100px;
+    letter-spacing: 1.5px;
+    color: var(--color15);
+
+}
+
+/** Banner Slider Para */
+.main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > p{
+
+    font-family: var(--font12);
+    width: 700px;
+    margin-top: 20px;
+    line-height: 25px;
+    margin-bottom: 20px;
+    color: var(--color15);
+    font-size: 18px;
+
+}
+
+/** Banner Slider Button */
+.main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > button{
+
+    width: 300px;
+    height: 50px;
+    background-color: #fff;
+    border: none;
+    font-family: var(--font1);
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 50px;
+    corner-shape: scoop;
+
+}
+
+/** Navigation Arrow Section */
+.main_banner_section > .navigation_arrow_section{
+
+    position: absolute;
+    z-index: 99;
+    bottom: 25px;
+    right: 20px;
+    width: 200px;
+    height: 60px;
+    background-color: var(--color15);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+
+}
+
+.navigation_arrow_section > i{
+
+    cursor: pointer;
+    font-size: 25px;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** Banner Heading */
+    .main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > h1{
+
+        font-size: 100px;
+        width: 9.5em;
+        line-height: 100px;
+
+    }
+
+    /** Banner Paragraph */
+    .main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > p{
+
+        font-size: 25px;
+        width: 35em;
+        line-height: 30px;
+
+    }
+
+    /** Banner Button */
+    .main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > button{
+
+        width: 400px;
+        border-radius: 50px;
+        height: 4em;
+        corner-shape: round;
+        font-size: 20px;
+        letter-spacing: 2px;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 480px){
+
+    /** Banner Section */
+    .main_banner_section{
+
+        height: 600px;
+
+    }
+
+    /** Banner Image */
+    .main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_section > img{
+
+        object-fit: cover;
+        object-position: right;
+
+    }
+
+    /** Banner Heading */
+    .main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > h1{
+
+        width: 350px;
+        font-size: 3em;
+        line-height: 50px;
+
+    }
+
+    /** Banner Para */
+    .main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > p{
+
+        width: 320px;
+        font-size: 1rem;
+        line-height: 18px;
+
+    }
+
+    /** Banner Button */
+    .main_banner_section .wrapper_banner_section .slider_banner_section .slider_banner_inner_section > button{
+
+        border-radius: 50px;
+        corner-shape: round;
+        width: 200px;
+        font-size: 13px;
+
+    }
+
+    /** Banner Arrow Section */
+    .main_banner_section > .navigation_arrow_section{
+
+        position: absolute;
+        bottom: 10px;
+        background-color: transparent;
+        width: 100px;
+        gap: 50px;
+
+    }
+
+    /** Banner Arrow */
+    .navigation_arrow_section > i{
+
+        color: var(--color15);
+        cursor: pointer;
+
+    }
+
+    /** Background Overlay */
+    .main_banner_section .wrapper_banner_section .slider_banner_section > .banner_overlay{
+
+        background-image: linear-gradient(150deg, #0b1020, #f4f3ed00);
+
+    }
+
+}

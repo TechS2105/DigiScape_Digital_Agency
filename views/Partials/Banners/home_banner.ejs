@@ -1,0 +1,36 @@
+<!-- Banner Section -->
+<div class="swiper main_banner_section">
+
+    <div class="wrapper_banner_section swiper-wrapper">
+
+        <% banner.forEach((banner, idx) => { %>
+        
+            <div class="slider_banner_section swiper-slide">
+
+                <div class="banner_overlay"></div>
+
+                <img src="<%= banner.banner_details[0].banner_image[0].image %>" alt="banner1">
+
+                <div class="slider_banner_inner_section">
+
+                    <h1> <%= banner.banner_details[1].banner_content[0].title %> </h1>
+                    <p> <%= banner.banner_details[1].banner_content[0].para %> </p>
+                    <button> <%= banner.banner_details[1].banner_content[0].buttonText %> </button>
+
+                </div>
+            
+            </div>
+            
+        <% }) %>
+
+    </div>
+
+    <!--- Navigation Arrow Section -->
+    <div class="navigation_arrow_section">
+
+        <i class="fa-solid fa-chevron-left prev"></i>
+        <i class="fa-solid fa-angle-right next"></i>
+
+    </div>
+
+</div>

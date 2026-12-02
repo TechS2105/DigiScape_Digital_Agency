@@ -1,0 +1,89 @@
+/** Horizontal Scroler Main Section*/
+.horizontal_scroller_section{
+
+    width: 100%;
+    height: 10rem;
+    background-color: var(--color15);
+    margin-top: 10px;
+    border-radius: 50px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+}
+
+/** Inner Horizontal Text Scroller Section */
+.horizontal_scroller_section > .inner_horizontal_scroller_box{
+
+    display: inline-flex;
+    white-space: nowrap;
+
+}
+
+.horizontal_scroller_section .inner_horizontal_scroller_box > ul{
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    list-style-type: none;
+    animation: horizontal-scroller 100s linear infinite;
+
+}
+
+.horizontal_scroller_section .inner_horizontal_scroller_box ul > li{
+
+    font-family: var(--font3);
+    text-transform: uppercase;
+    font-size: 150px;
+    letter-spacing: 10px;
+    font-style: italic;
+    font-weight: bolder;
+    color: var(--color1);
+    text-shadow: 10px 10px 2px #0b10203b;
+
+}
+
+.horizontal_scroller_section .inner_horizontal_scroller_box ul > i{
+
+    font-size: 80px;
+    color: var(--color3);
+    margin: 0px 50px;
+
+}
+
+/** Scroller Animation */
+@keyframes horizontal-scroller {
+    
+    from{
+
+        transform: translateX(100%);
+
+    }to{
+
+        transform: translateX(0%);
+
+    }
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 480px){
+
+    /** Horizontal Scroller */
+    .horizontal_scroller_section {
+
+        height: 5rem;
+        border-radius: 50px;
+
+    }
+
+}

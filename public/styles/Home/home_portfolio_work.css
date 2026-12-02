@@ -1,0 +1,680 @@
+/** Home Portfolio Work Main Section */
+.home_portfolio_work_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+
+}
+
+/** Home Portfolio Work Content Section */
+.home_portfolio_work_main_section > .home_portfolio_work_content_section{
+
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0px 50px 0px;
+
+}
+
+/** Home Portfolio Work Content Section span */
+.home_portfolio_work_content_section > span{
+
+    font-size: 20px;
+    font-family: var(--font16);
+    position: relative;
+
+}
+
+.home_portfolio_work_content_section > span::after{
+
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    content: "";
+    width: 150px;
+    height: 2px;
+    background-color: var(--color4);
+
+}
+
+/** Home Portfolio Work Content Section Title */
+.home_portfolio_work_content_section > h2{
+
+    font-size: 100px;
+    text-align: center;
+    font-family: var(--font3);
+    line-height: 100px;
+    width: 90%;
+    margin-top: 50px;
+    margin-bottom: 30px;
+
+
+}
+
+/** Title Span Section */
+.home_portfolio_work_content_section h2 > span{
+
+    color: var(--color4);
+
+}
+
+/** Home Protfolio Work Content Section Para */
+.home_portfolio_work_content_section > p{
+
+    text-align: center;
+    font-family: var(--font10);
+    font-size: 15px;
+    width: 1200px;
+    margin-bottom: 20px;
+
+}
+
+/** Home Portfolio Work Content Section Button */
+.home_portfolio_work_content_section > button{
+
+    width: 400px;
+    height: 50px;
+    border-radius: 50px;
+    border: none;
+    margin-top: 20px;
+    font-size: 18px;
+    background-color: var(--color4);
+    color: var(--color30);
+    cursor: pointer;
+    font-family: var(--font1);
+    letter-spacing: 1px;
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+/** Portfolio Work Section */
+.home_portfolio_work_main_section > .home_portfolio_work_section{
+
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+
+}
+
+/** Portfolio Swiper Section */
+.home_portfolio_work_main_section .home_portfolio_work_section > .portfolio_swiper_section{
+
+    width: 100%;
+    height: 41rem;
+    border-radius: 50px;
+    corner-shape: scoop;
+    position: relative;
+    background-color: var(--color30);
+    
+   
+
+}
+
+/** Portfolio Swiper Wrapper Section */
+.home_portfolio_work_section .portfolio_swiper_section > .portfolio_swiper_wrapper_section{
+
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+
+}
+
+/** Portfolio Swiper Slider Section */
+.home_portfolio_work_section .portfolio_swiper_section .portfolio_swiper_wrapper_section > .portfolio_swiper_slider_section{
+
+    width: 100%;
+    height: 100%;
+
+}
+
+/** Portfolio Swiper Slider Image Section */
+.portfolio_swiper_slider_section > .portfolio_swiper_slider_image_section{
+
+    position: relative;
+    width: 100%;
+    height: 80%;
+
+}
+
+.portfolio_swiper_slider_image_section > img:nth-child(1){
+
+    position: absolute;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.portfolio_swiper_slider_image_section > img:nth-child(2){
+
+    display: none;
+
+}
+
+/** Portfolio Swiper Slider Content Section */
+.portfolio_swiper_slider_section > .portfolio_swiper_slider_content_section{
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 20%;
+    position: absolute;
+    bottom: 0;
+    z-index: 3;
+
+}
+
+/** Inner Content Section */
+.portfolio_swiper_slider_content_section > .portfolio_swiper_slider_inner_content_section{
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    position: absolute;
+    z-index: 5;
+
+}
+
+.portfolio_swiper_slider_inner_content_section > h3{
+
+    font-size: 30px;
+    font-family: var(--font1);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+}
+
+.portfolio_swiper_slider_inner_content_section > .development_tools{
+
+    width: 700px;
+    background-color: var(--color1);
+    border-radius: 50px;
+    height: 2rem;
+    display:  flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+.portfolio_swiper_slider_inner_content_section .development_tools > span{
+
+    color: var(--color30);
+    font-family: var(--font16);
+    font-size: 15px;
+
+}
+
+.portfolio_swiper_slider_inner_content_section .development_tools > i{
+
+    color: var(--color30);
+
+}
+
+.portfolio_swiper_slider_inner_content_section > p{
+
+    font-size: 15px;
+    width: 700px;
+    text-align: center;
+    font-family: var(--font16);
+
+}
+
+.portfolio_swiper_slider_inner_content_section > button{
+
+   background-color: transparent;
+   border: none;
+   font-size: 20px;
+   font-family: var(--font1);
+   cursor: pointer;
+   position: relative;
+   z-index: 2;
+
+}
+
+/** Portfolio Swiper Navigation */
+.portfolio_swiper_section > .portfolio_swiper_navigation {
+
+    width: 100%;
+    height: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 600px;
+    position: absolute;
+    bottom: 0px;
+
+}
+
+.portfolio_swiper_navigation > span{
+
+    display: inline-flex;
+    font-size: 30px;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+     /** Home Portfolio Work Content Section */
+    .home_portfolio_work_main_section > .home_portfolio_work_content_section{
+
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 0px 50px 0px;
+
+    }
+
+    /** Home Portfolio Work Content Section Title */
+    .home_portfolio_work_content_section > h2 {
+
+        font-size: 5rem;
+        text-align: center;
+        font-family: var(--font3);
+        line-height: 5rem;
+        letter-spacing: 2px;
+        width: 100%;
+        margin-top: 30px;
+        margin-bottom: 30px;
+
+
+    }
+
+    /** Home Protfolio Work Content Section Para */
+    .home_portfolio_work_content_section > p{
+
+        text-align: center;
+        font-family: var(--font10);
+        font-size: 18px;
+        width: 100%;
+        margin-bottom: 10px;
+
+    }
+
+    /** Home Portfolio Work Content Section Button */
+    .home_portfolio_work_content_section > button{
+
+        width: 400px;
+        height: 50px;
+        border-radius: 50px;
+        border: none;
+        margin-top: 20px;
+        font-size: 18px;
+        background-color: var(--color4);
+        color: var(--color30);
+        cursor: pointer;
+        font-family: var(--font1);
+        letter-spacing: 1px;
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    /** Home Portfolio Work Content Section span */
+    .home_portfolio_work_content_section > span{
+
+        font-size: 2rem;
+        font-family: var(--font16);
+        position: relative;
+
+    }
+
+    .home_portfolio_work_content_section > span::after{
+
+        position: absolute;
+        top: 50px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: 150px;
+        height: 2px;
+        background-color: var(--color4);
+
+    }
+
+    /** Portfolio Swiper Section */
+    .home_portfolio_work_main_section .home_portfolio_work_section > .portfolio_swiper_section{
+
+        width: 100%;
+        height: 40rem;
+        border-radius: 20px;
+        corner-shape: bevel;
+        position: relative;
+        background-color: var(--color30);
+        
+    
+
+    }
+
+    /** Portfolio Swiper Slider Image Section */
+    .portfolio_swiper_slider_section > .portfolio_swiper_slider_image_section{
+
+        position: relative;
+        width: 100%;
+        height: 70%;
+
+    }
+
+    .portfolio_swiper_slider_image_section > img{
+
+        position: absolute;
+        top: 0px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+    }
+
+    /** Portfolio Swiper Slider Content Section */
+    .portfolio_swiper_slider_section > .portfolio_swiper_slider_content_section{
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 30%;
+        position: absolute;
+        bottom: 0;
+        z-index: 3;
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section > .development_tools{
+
+        width: 90%;
+        background-color: var(--color1);
+        border-radius: 50px;
+        height: 2rem;
+        display:  flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section .development_tools > span{
+
+        color: var(--color30);
+        font-family: var(--font16);
+        font-size: 15px;
+        text-align: center;
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section .development_tools > i{
+
+        color: var(--color30);
+        font-size: 15px;
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section > p{
+
+        font-size: 20px;
+        width: 90%;
+        text-align: center;
+        font-family: var(--font16);
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section > button{
+
+        background-color: transparent;
+        border: none;
+        font-size: 25px;
+        font-family: var(--font1);
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+
+    }
+
+    /** Portfolio Swiper Navigation */
+    .portfolio_swiper_section > .portfolio_swiper_navigation {
+
+        width: 100%;
+        height: 30%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 400px;
+        position: absolute;
+        bottom: -60px;
+
+    }
+
+    .portfolio_swiper_navigation > span{
+
+        display: inline-flex;
+        font-size: 30px;
+        cursor: pointer;
+        position: relative;
+        z-index: 5;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** Home Portfolio Work Content Section */
+    .home_portfolio_work_main_section > .home_portfolio_work_content_section{
+
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 0px 50px 0px;
+
+    }
+
+    /** Home Portfolio Work Content Section Title */
+    .home_portfolio_work_content_section > h2 {
+
+        font-size: 3rem;
+        text-align: center;
+        font-family: var(--font3);
+        line-height: 3rem;
+        letter-spacing: 2px;
+        width: 100%;
+        margin-top: 30px;
+        margin-bottom: 30px;
+
+
+    }
+
+    /** Home Protfolio Work Content Section Para */
+    .home_portfolio_work_content_section > p{
+
+        text-align: center;
+        font-family: var(--font10);
+        font-size: 13px;
+        width: 100%;
+        margin-bottom: 10px;
+
+    }
+
+    /** Home Portfolio Work Content Section Button */
+    .home_portfolio_work_content_section > button{
+
+        width: 300px;
+        height: 50px;
+        border-radius: 50px;
+        border: none;
+        margin-top: 20px;
+        font-size: 15px;
+        background-color: var(--color4);
+        color: var(--color30);
+        cursor: pointer;
+        font-family: var(--font1);
+        letter-spacing: 1px;
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    
+    /** Portfolio Swiper Section */
+    .home_portfolio_work_main_section .home_portfolio_work_section > .portfolio_swiper_section{
+
+        width: 100%;
+        height: 50rem;
+        border-radius: 20px;
+        corner-shape: bevel;
+        position: relative;
+        background-color: var(--color30);
+        
+    
+
+    }
+
+    /** Portfolio Swiper Slider Image Section */
+    .portfolio_swiper_slider_section > .portfolio_swiper_slider_image_section{
+
+        position: relative;
+        width: 100%;
+        height: 75%;
+
+    }
+
+     .portfolio_swiper_slider_image_section > img:nth-child(1){
+
+        display: none;
+
+    }
+
+    .portfolio_swiper_slider_image_section > img:nth-child(2){
+
+        position: absolute;
+        top: 0px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+
+    }
+
+    /** Portfolio Swiper Slider Content Section */
+    .portfolio_swiper_slider_section > .portfolio_swiper_slider_content_section{
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 25%;
+        position: absolute;
+        bottom: 0;
+        z-index: 3;
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section > .development_tools{
+
+        width: 100%;
+        background-color: var(--color1);
+        border-radius: 50px;
+        height: 2rem;
+        display:  flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section .development_tools > span{
+
+        color: var(--color30);
+        font-family: var(--font16);
+        font-size: 10px;
+        text-align: center;
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section .development_tools > i{
+
+        color: var(--color30);
+        font-size: 15px;
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section > p{
+
+        font-size: 14px;
+        width: 100%;
+        text-align: center;
+        font-family: var(--font16);
+
+    }
+
+    .portfolio_swiper_slider_inner_content_section > button{
+
+        background-color: transparent;
+        border: none;
+        font-size: 18px;
+        font-family: var(--font1);
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+
+    }
+
+    /** Portfolio Swiper Navigation */
+    .portfolio_swiper_section > .portfolio_swiper_navigation {
+
+        width: 100%;
+        height: 30%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 200px;
+        position: absolute;
+        bottom: -80px;
+
+    }
+
+    .portfolio_swiper_navigation > span{
+
+        display: inline-flex;
+        font-size: 30px;
+        cursor: pointer;
+        position: relative;
+        z-index: 5;
+
+    }
+
+}
+ 
+

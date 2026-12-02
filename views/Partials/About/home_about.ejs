@@ -1,0 +1,17 @@
+<!-- Home About -->
+<div class="home_about_section">
+
+    <% about.forEach((aboutContent, idx) => { %> 
+    
+        <div class="inner_home_about_section">
+
+            <span><i class="fa-solid fa-star-of-life"></i><%= aboutContent.about_content.span %> <i class="fa-solid fa-star-of-life"></i></span>
+            <h2><%= aboutContent.about_content.title %></h2>
+            <p><%= aboutContent.about_content.para %></p>
+            <button><%= aboutContent.about_content.button %><i class="fa-regular fa-paper-plane"></i></button>
+
+        </div>
+        
+    <% }) %>
+
+</div>

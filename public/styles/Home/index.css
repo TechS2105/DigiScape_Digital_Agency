@@ -1,0 +1,169 @@
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: none;
+
+}
+
+@font-face {
+    font-family: 'font1';
+    src: url('../../fonts/clash-display-font/ClashDisplay-Regular.otf');
+}
+
+@font-face {
+    font-family: 'font2';
+    src: url('../../fonts/clash-display-font/ClashDisplay-Medium.otf');
+}
+
+@font-face {
+    font-family: 'font3';
+    src: url('../../fonts/clash-display-font/ClashDisplay-Semibold.otf');
+}
+
+@font-face {
+    font-family: 'font4';
+    src: url('../../fonts/dm-sans/DMSans-Medium.ttf');
+}
+
+@font-face {
+    font-family: 'font5';
+    src: url('../../fonts/dm-sans/DMSans-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'font6';
+    src: url('../../fonts/general-sans/GeneralSans-Medium.otf');
+}
+
+@font-face {
+    font-family: 'font7';
+    src: url('../../fonts/general-sans/GeneralSans-Regular.otf');
+}
+
+@font-face {
+    font-family: 'font8';
+    src: url('../../fonts/general-sans/GeneralSans-Semibold.otf');
+}
+
+@font-face {
+    font-family: 'font9';
+    src: url('../../fonts/manrope/manrope-medium.otf');
+}
+
+@font-face {
+    font-family: 'font10';
+    src: url('../../fonts/manrope/manrope-regular.otf');
+}
+
+@font-face {
+    font-family: 'font11';
+    src: url('../../fonts/manrope/manrope-semibold.otf');
+}
+
+@font-face {
+    font-family: 'font12';
+    src: url('../../fonts/plus-jakarta-sans/PlusJakartaSans[wght].ttf');
+}
+
+@font-face {
+    font-family: 'font13';
+    src: url('../../fonts/satoshi/Satoshi-Medium.otf');
+}
+
+@font-face {
+    font-family: 'font14';
+    src: url('../../fonts/satoshi/Satoshi-Regular.otf');
+}
+
+@font-face {
+    font-family: 'font15';
+    src: url('../../fonts/space-grotesk/SpaceGrotesk-2.0.0/otf/SpaceGrotesk-Medium.otf');
+}
+
+@font-face {
+    font-family: 'font16';
+    src: url('../../fonts/space-grotesk/SpaceGrotesk-2.0.0/otf/SpaceGrotesk-Regular.otf');
+}
+
+:root {
+
+    /** Color */
+
+    --color1: #0B1020;
+    --color2: #151C2E;
+    --color3: #7C3AED;
+    --color4: #B9A3FF;
+    --color5: #081A2F;
+    --color6: #16324F;
+    --color7: #22D3EE;
+    --color8: #A5F3FC;
+    --color9: #A5F3FC;
+    --color10: #F8FAFC;
+    --color11: #111315;
+    --color12: #24282B;
+    --color13: #C7F36B;
+    --color14: #A6B39A;
+    --color15: #F4F3ED;
+    --color16: #202124;
+    --color17: #FAF5EC;
+    --color18: #C65D43;
+    --color19: #E6D8C5;
+    --color20: #7D8763;
+    --color21: #0D1724;
+    --color22: #1B2B3B;
+    --color23: #5EEAD4;
+    --color24: #B7F7E9;
+    --color25: #F3F7F8;
+    --color26: #171416;
+    --color27: #4A172B;
+    --color28: #D9A6A0;
+    --color29: #F2D8D4;
+    --color30: #FAF7F4;
+
+    /** Fonts */
+
+    --font1: 'font1';
+    --font2: 'font2';
+    --font3: 'font3';
+    --font4: 'font4';
+    --font5: 'font5';
+    --font6: 'font6';
+    --font7: 'font7';
+    --font8: 'font8';
+    --font9: 'font9';
+    --font10: 'font10';
+    --font11: 'font11';
+    --font12: 'font12';
+    --font13: 'font13';
+    --font14: 'font14';
+    --font15: 'font15';
+    --font16: 'font16';
+
+}
+
+body{
+
+    background-color: var(--color15);
+    padding: 0px 20px;
+
+}
+
+/** Mobile Responsive */
+@media screen and (max-width: 480px) {
+    
+    body{
+
+        padding: 0px 10px;
+
+    }
+
+}
+
+::selection{
+
+    background-color: var(--color1);
+    color: var(--color13);
+
+}
