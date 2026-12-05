@@ -42,12 +42,13 @@
     object-position: right;
     transform: rotateY(180deg);
     transition: all 0.8s ease;
-    filter: brightness(120%) saturate(100%) contrast(100%) hue-rotate();
+    filter: brightness(100%) saturate(100%) contrast(100%) hue-rotate();
 
 }
 
 .cta_inner_section:hover .cta_image_section > img{
 
+    filter: brightness(120%);
     transform: scale(1.2) rotateY(180deg) rotate(2deg);
 
 }

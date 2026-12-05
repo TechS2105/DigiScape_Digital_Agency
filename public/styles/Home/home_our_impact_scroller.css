@@ -1,0 +1,125 @@
+/** Home Our Impact Scroller Main Section */
+.home_our_impact_scroller_main_section{
+
+    margin-top: 20px;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: 50px;
+    corner-shape: bevel;
+
+}
+
+/** Home Inner Our Impact Scroller Section */
+.home_our_impact_scroller_main_section > .home_our_impact_scroller_inner_section{
+
+    height: 10rem;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+
+}
+
+/** Scroller Text */
+.home_our_impact_scroller_inner_section > ul{
+
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    animation: textScroller 10s linear infinite;
+
+}
+
+@keyframes textScroller {
+    
+    from{
+
+        transform: translateX(0%);
+
+    }to{
+
+        transform: translateX(-100%);
+
+    }
+
+}
+
+.home_our_impact_scroller_inner_section ul > li{
+
+    font-size: 150px;
+    font-family: var(--font8);
+    font-style: italic;
+
+}
+
+.home_our_impact_scroller_inner_section ul > li:nth-child(3){
+
+    color: var(--color4);
+    -webkit-text-stroke: 1px;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-color: var(--color1);
+
+}
+
+.home_our_impact_scroller_inner_section ul > li:nth-child(7){
+
+    color: var(--color4);
+    -webkit-text-stroke: 1px;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-color: var(--color1);
+
+}
+
+.home_our_impact_scroller_inner_section ul > i{
+
+    font-size: 50px;
+    animation: scrollerIconAnime 5s linear infinite;
+    color: var(--color4);
+
+}
+
+@keyframes scrollerIconAnime {
+    
+    from{
+
+        transform: rotate(0deg);
+
+    }to{
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** Home Our Impact Scroller Main Section */
+    .home_our_impact_scroller_main_section{
+
+        margin-top: 30px;
+        border-radius: 50px;
+        corner-shape: round;
+
+    }
+
+    /** Home Inner Our Impact Scroller Section */
+    .home_our_impact_scroller_main_section > .home_our_impact_scroller_inner_section{
+
+        height: 5rem;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+
+    }
+
+    /** Scroller Text */
+   .home_our_impact_scroller_inner_section ul > li {
+
+       font-size: 150px;
+
+   }
+
+}
