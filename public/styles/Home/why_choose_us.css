@@ -1,0 +1,65 @@
+/** Why Choose Us Main Section */
+.why_choose_us_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-bottom: 500px;
+
+}
+
+/** Title Section */
+.why_choose_us_main_section > .why_choose_us_title_section{
+
+    width: 100%;
+    height: 25rem;
+    /* background-color: antiquewhite; */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+}
+
+/** Span */
+.why_choose_us_title_section .why_choose_us_inner_title_box > span{
+
+    font-family: var(--font16);
+    letter-spacing: 1px;
+    font-size: 18px;
+
+}
+
+/** Icon */
+.why_choose_us_title_section .why_choose_us_inner_title_box span span:nth-child(1) > i{
+
+    color: var(--color4);
+
+}
+
+/** Primary Heading */
+.why_choose_us_title_section .why_choose_us_inner_title_box > h2{
+
+    font-size: 100px;
+    font-family: var(--font3);
+    letter-spacing: 1px;
+
+}
+
+/** Secondary Heading */
+.why_choose_us_title_section .why_choose_us_inner_title_box > h3{
+
+    font-size: 50px;
+    font-family: var(--font1);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 20px;
+
+}
+
+/** Para */
+.why_choose_us_title_section .why_choose_us_inner_title_box > p{
+
+    font-size: 15px;
+    font-family: var(--font10);
+
+}
