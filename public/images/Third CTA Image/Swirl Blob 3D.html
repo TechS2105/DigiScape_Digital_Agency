@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swirl Blob 3D</title>
+<meta name="claude:search" content="A photorealistic interactive 3D render of a liquid-metal, swirled, iridescent magenta-blue-violet sculpture floating on a dark studio background. Orbit with mouse or touch, scroll to zoom. Similar to an abstract chrome blob wallpaper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 3));
+renderer.setClearColor(0x000000, 0);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+camera.position.set(0.3, 0.2, 4.6);
+
+// ---------- organic shape: twisted spiral folds + domain-warped noise ----------
+const hs = (x,y,z)=>{const n=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return n-Math.floor(n)};
+const L = (a,b,t)=>a+(b-a)*t;
+function vn(x,y,z){
+  const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),fx=x-ix,fy=y-iy,fz=z-iz;
+  const u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),w=fz*fz*(3-2*fz);
+  return L(L(L(hs(ix,iy,iz),hs(ix+1,iy,iz),u),L(hs(ix,iy+1,iz),hs(ix+1,iy+1,iz),u),v),
+           L(L(hs(ix,iy,iz+1),hs(ix+1,iy,iz+1),u),L(hs(ix,iy+1,iz+1),hs(ix+1,iy+1,iz+1),u),v),w);
+}
+function fbm(x,y,z){let s=0,a=.5,f=1;for(let i=0;i<4;i++){s+=a*vn(x*f,y*f,z*f);a*=.5;f*=2.03}return s}
+function R(d){
+  const tw = 2.4*d.y, c=Math.cos(tw), s=Math.sin(tw);
+  const qx=d.x*c-d.z*s, qz=d.x*s+d.z*c, qy=d.y;
+  const a = Math.atan2(qz,qx);
+  const warp = fbm(qx*1.5+3, qy*1.5, qz*1.5)*2.2;
+  const ph = 8*a + 7*qy + warp*2;
+  const amp = 0.55 + 0.9*fbm(qx*1.1+9, qy*1.1+2, qz*1.1);
+  const ridge = amp*(0.05*Math.sin(ph) + 0.012*Math.sin(2*ph+1.2));
+  const crease = amp*0.022*(1-Math.abs(Math.sin(ph*0.5)));
+  const fine = 0.0035*Math.sin(40*a + 30*qy + warp*4);
+  const lump = 0.2*(fbm(d.x*1.2+7, d.y*1.2, d.z*1.2+4)-0.45);
+  const pinch = -0.11*Math.exp(-((d.x+0.7)**2+(d.y-0.1)**2+(d.z-0.6)**2)*3);
+  return 1 + ridge + crease + fine + lump + pinch;
+}
+const P = d => d.clone().multiplyScalar(R(d));
+
+const geo = new THREE.SphereGeometry(1, 360, 360);
+const pos = geo.attributes.position, nor = geo.attributes.normal;
+const col = new Float32Array(pos.count*3);
+const cMag=new THREE.Color(0xff2fd0), cBlue=new THREE.Color(0x2a2bff), cViolet=new THREE.Color(0x8a4dff), cLav=new THREE.Color(0xc9b6ff), c=new THREE.Color();
+const d=new THREE.Vector3(), t1=new THREE.Vector3(), t2=new THREE.Vector3(), Y=new THREE.Vector3(0,1,0), X=new THREE.Vector3(1,0,0);
+for(let i=0;i<pos.count;i++){
+  d.set(pos.getX(i),pos.getY(i),pos.getZ(i)).normalize();
+  const p0=P(d);
+  t1.crossVectors(d, Math.abs(d.y)>0.99?X:Y).normalize(); t2.crossVectors(d,t1).normalize();
+  const e=0.0006;
+  const p1=P(d.clone().addScaledVector(t1,e).normalize()), p2=P(d.clone().addScaledVector(t2,e).normalize());
+  const n=new THREE.Vector3().crossVectors(p1.sub(p0),p2.sub(p0)).normalize();
+  if(n.dot(d)<0) n.negate();
+  pos.setXYZ(i,p0.x,p0.y,p0.z); nor.setXYZ(i,n.x,n.y,n.z);
+  const k=THREE.MathUtils.clamp(0.5-0.6*d.y,0,1);
+  c.copy(cViolet).lerp(cBlue,k);
+  c.lerp(cMag,THREE.MathUtils.clamp(-d.x*0.7+d.y*0.6+d.z*0.3,0,1)*0.9);
+  c.lerp(cLav,THREE.MathUtils.clamp(d.x*0.8-0.35,0,1)*0.6);
+  col.set([c.r,c.g,c.b],i*3);
+}
+geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+
+// ---------- studio environment (softboxes + strip lights) ----------
+const env = new THREE.Scene();
+env.add(new THREE.Mesh(new THREE.SphereGeometry(25,32,32), new THREE.MeshBasicMaterial({color:0x080212, side:THREE.BackSide})));
+function panel(color,w,h,x,y,z,i){
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(i), side:THREE.DoubleSide}));
+  m.position.set(x,y,z); m.lookAt(0,0,0); env.add(m);
+}
+panel(0xff2bd6,10,4,-9,6,7,7);   panel(0x2b3bff,14,4,8,-7,8,8);
+panel(0xffffff,2,16,11,3,2,10);  panel(0xb08cff,9,2.5,-3,-9,6,6);
+panel(0x5a7bff,3,12,-12,-2,-2,5);panel(0xff7ae8,7,2,3,11,-5,6);
+panel(0xffffff,1.2,9,-7,2,10,9); panel(0x7a2bff,12,5,0,-4,-12,5);
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(env,0.012).texture;
+
+// ---------- material with subtle thin-film (view-dependent hue) shift ----------
+const mat = new THREE.MeshPhysicalMaterial({vertexColors:true, metalness:1, roughness:0.09, clearcoat:1, clearcoatRoughness:0.025, envMapIntensity:1.6});
+mat.onBeforeCompile = sh => {
+  sh.fragmentShader = sh.fragmentShader.replace('#include <tonemapping_fragment>', `
+    float fr = 1.0 - abs(dot(normalize(vViewPosition), normal));
+    vec3 film = 0.5 + 0.5*cos(6.28318*(fr*0.9 + vec3(0.0,0.12,0.25)) + 3.9);
+    gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb*(0.55+1.1*film), 0.5);
+    #include <tonemapping_fragment>`);
+};
+const mesh = new THREE.Mesh(geo, mat);
+mesh.rotation.set(0.25,-0.5,0.05);
+scene.add(mesh);
+const key = new THREE.PointLight(0xffffff,1.2,0,2); key.position.set(3,3,4); scene.add(key);
+
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping=true; controls.dampingFactor=0.06; controls.enablePan=false;
+controls.minDistance=2.6; controls.maxDistance=9; controls.autoRotate=true; controls.autoRotateSpeed=0.9;
+controls.addEventListener('start',()=>{controls.autoRotate=false});
+
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',resize); resize();
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera)})();
+</script>
+</body>
+</html>

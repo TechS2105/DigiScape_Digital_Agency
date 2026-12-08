@@ -4,10 +4,7 @@
     margin-top: 20px;
     width: 100%;
     height: 40rem;
-    border-top-left-radius: 80px;
-    border-bottom-right-radius: 80px;
-    border-top-right-radius: 80px;
-    border-bottom-left-radius: 80px;
+    border-radius: 50px;
     corner-shape: bevel;
     box-shadow: 5px 15px 10px #0b10202b;
     display: flex;

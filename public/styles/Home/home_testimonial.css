@@ -1,0 +1,25 @@
+/** Home Testimonial Main Section */
+.home_testimonial_main_section{
+
+    margin-top: 20px;
+    width: 100%;
+    height: auto;
+
+}
+
+/** Home Testimonial Inner Section */
+.home_testimonial_main_section > .home_inner_testimonial_section{
+
+    width: 100%;
+    height: 100%;
+
+}
+
+/** Testimonial Title Section */
+.home_inner_testimonial_section > .home_testimonial_title_section{
+
+    width: 100%;
+    height: 25rem;
+    background-color: antiquewhite;
+
+}
