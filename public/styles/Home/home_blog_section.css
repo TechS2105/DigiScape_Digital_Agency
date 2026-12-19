@@ -311,7 +311,7 @@
 
     font-size: 30px;
     text-transform: uppercase;
-    font-family: var(--font3);
+    font-family: var(--font1);
     letter-spacing: 3px;
     font-style: italic;
     cursor: pointer;
@@ -325,7 +325,7 @@
 
     font-size: 30px;
     text-transform: uppercase;
-    font-family: var(--font3);
+    font-family: var(--font1);
     letter-spacing: 3px;
     font-style: italic;
     cursor: pointer;
@@ -374,7 +374,7 @@ pagination_wrapper > .swiper-paggination{
     corner-shape: scoop;
     width: 40px !important;
     height: 40px !important;
-    background-color: var(--color3) !important;
+    background-color: var(--color4) !important;
     animation: swiper_pagination_anime 5s linear infinite;
 
 }
@@ -383,11 +383,11 @@ pagination_wrapper > .swiper-paggination{
     
     from{
 
-        transform: rotate(0deg) scale(1);
+        transform: rotate(0deg);
 
     }to{
 
-        transform: rotate(360deg) scale(1.5);
+        transform: rotate(360deg);
 
     }
 
