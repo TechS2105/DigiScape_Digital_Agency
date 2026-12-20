@@ -208,6 +208,12 @@ function wideAngleFaqToggleBoxFun(){
 
         faqToggleBoxIcon[9].style.transform = "rotate(90deg)";
         faqToggleBoxIcon[9].style.transition = "all 0.8s ease";
+
+        faqToggleBoxIcon[4].style.transform = "translateX(35px)";
+        faqToggleBoxIcon[4].style.transition = "all 0.8s ease";
+
+        faqToggleBoxIcon[5].style.transform = "rotate(90deg)";
+        faqToggleBoxIcon[5].style.transition = "all 0.8s ease";
         
     });
 
@@ -247,6 +253,18 @@ function wideAngleFaqToggleBoxFun(){
 
         faqToggleBoxIcon[1].style.transform = "rotate(90deg)";
         faqToggleBoxIcon[1].style.transition = "all 0.8s ease";
+
+        faqToggleBoxIcon[6].style.transform = "translateX(35px)";
+        faqToggleBoxIcon[6].style.transition = "all 0.8s ease";
+
+        faqToggleBoxIcon[7].style.transform = "rotate(90deg)";
+        faqToggleBoxIcon[7].style.transition = "all 0.8s ease";
+
+        faqToggleBoxIcon[4].style.transform = "translateX(35px)";
+        faqToggleBoxIcon[4].style.transition = "all 0.8s ease";
+
+        faqToggleBoxIcon[5].style.transform = "rotate(90deg)";
+        faqToggleBoxIcon[5].style.transition = "all 0.8s ease";
 
     });
 

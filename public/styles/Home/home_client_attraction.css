@@ -1,0 +1,273 @@
+/** Home Client Attraction Main Section */
+.home_client_attraction_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 100px;
+
+}
+
+/** Home Client Attraction Inner Section */
+.home_client_attraction_main_section > .home_client_attraction_inner_section{
+
+    width: 100%;
+    height: 10rem;
+    /* background-color: antiquewhite; */
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+/** Client Attraction List */
+.home_client_attraction_inner_section > ul{
+
+    width: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    list-style-type: none;
+
+}
+
+.home_client_attraction_inner_section ul > li{
+
+    width: 20%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: all 0.8s ease;
+
+}
+
+.home_client_attraction_inner_section ul > li:hover{
+
+    transform: scale(1.1) translateY(-30px);
+    box-shadow: 5px 10px 10px #0b10203c;        
+    padding: 30px 0px;
+    border-radius: 30px;
+    corner-shape: scoop;        
+
+}
+
+/** Icon */
+.home_client_attraction_inner_section ul li .home_client_attraction_icon_div > i{
+
+   font-size: 30px;
+
+}
+
+/** Title */
+.home_client_attraction_inner_section ul li .home_client_concern_message_div > h4{
+
+    font-size: 20px;
+    text-align: center;
+    font-family: var(--font1);
+    letter-spacing: 1px;
+    color: var(--color1);
+    margin-bottom: 20px;
+    position: relative;
+
+}
+
+.home_client_attraction_inner_section ul li .home_client_concern_message_div > h4::after{
+
+    position: absolute;
+    top: 30px;
+    left: 0;
+    transform: translate(50%, 50%);
+    content: "";
+    width: 50px;
+    height: 1px;
+    background-color: var(--color1);
+
+}
+
+.home_client_attraction_inner_section ul li .home_client_concern_message_div > h4::before{
+
+    position: absolute;
+    top: 0;
+    right: 50px;
+    transform: translate(50%, 50%);
+    content: "";
+    width: 50px;
+    height: 1px;
+    background-color: var(--color1);
+
+}
+
+/** Para */
+.home_client_attraction_inner_section ul li .home_client_concern_message_div > p{
+
+    font-size: 15px;
+    text-align: center;
+    font-family: var(--font16);
+    width: 100%;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** Home Client Attraction Inner Section */
+    .home_client_attraction_main_section > .home_client_attraction_inner_section{
+
+        width: 100%;
+        height: auto;
+
+    }
+
+    /** Client Attraction List */
+    .home_client_attraction_inner_section > ul{
+
+        flex-wrap: wrap;
+        row-gap: 50px;
+
+    }
+
+    .home_client_attraction_inner_section ul > li{
+
+        width: 45%;
+        height: 100%;
+        border-bottom: 1.5px dashed var(--color1);
+        border-right: 1.5px dashed var(--color1);
+        padding: 0px 0px 50px 0px;
+        box-shadow: 10px 10px 10px #0b10202b;
+
+    }
+
+    /** Title */
+    .home_client_attraction_inner_section ul li .home_client_concern_message_div > h4{
+
+        font-size: 1.3rem;
+        line-height: 1.5rem;
+        text-align: center;
+        font-family: var(--font1);
+        letter-spacing: 1px;
+        color: var(--color1);
+        margin-bottom: 20px;
+        position: relative;
+
+    }
+
+    .home_client_attraction_inner_section ul li .home_client_concern_message_div > h4::after{
+
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: 200px;
+        height: 1px;
+        background-color: var(--color1);
+
+    }
+
+    .home_client_attraction_inner_section ul li .home_client_concern_message_div > h4::before{
+
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: 200px;
+        height: 1px;
+        background-color: var(--color1);
+
+    }
+
+    .home_client_attraction_inner_section ul > li:hover{
+
+       border: transparent;    
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** Home Client Attraction Inner Section */
+    .home_client_attraction_main_section > .home_client_attraction_inner_section{
+
+        width: 100%;
+        height: auto;
+
+    }
+
+    /** Client Attraction List */
+    .home_client_attraction_inner_section > ul{
+
+        flex-direction: column;
+        gap: 5rem;
+
+    }
+
+    .home_client_attraction_inner_section ul > li{
+
+        width: 90%;
+        height: 100%;
+        border-bottom: 1.5px dashed var(--color1);
+        border-right: 1.5px dashed var(--color1);
+        padding: 0px 0px 50px 0px;
+        /* border-radius: 50px; */
+        box-shadow: 10px 10px 10px #0b10202b;
+
+    }
+
+    /** Title */
+    .home_client_attraction_inner_section ul li .home_client_concern_message_div > h4{
+
+        font-size: 1.3rem;
+        line-height: 1.5rem;
+        text-align: center;
+        font-family: var(--font1);
+        letter-spacing: 1px;
+        color: var(--color1);
+        margin-bottom: 20px;
+        position: relative;
+
+    }
+
+    .home_client_attraction_inner_section ul li .home_client_concern_message_div > h4::after{
+
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: 200px;
+        height: 1px;
+        background-color: var(--color1);
+
+    }
+
+    .home_client_attraction_inner_section ul li .home_client_concern_message_div > h4::before{
+
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        content: "";
+        width: 200px;
+        height: 1px;
+        background-color: var(--color1);
+
+    }
+
+    .home_client_attraction_inner_section ul > li:hover{
+
+       border: transparent;    
+
+    }
+
+}
