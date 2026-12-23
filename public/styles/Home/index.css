@@ -146,16 +146,45 @@
 body{
 
     background-color: var(--color15);
-    padding: 0px 20px;
+
+}
+
+header{
+
+    width: 98%;
+    margin: 0px auto;
+    margin-bottom: 20px;
+    position: sticky;
+
+}
+
+main{
+
+    height: auto;
+    padding: 0px 20px 0px 20px;
+    background-color: var(--color15);
+
+}
+
+footer{
+
+    padding: 0px 0px;
 
 }
 
 /** Mobile Responsive */
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 486px) {
     
     body{
 
+        padding: 0px 0px;
+
+    }
+
+    main{
+
         padding: 0px 10px;
+        height: auto;
 
     }
 
