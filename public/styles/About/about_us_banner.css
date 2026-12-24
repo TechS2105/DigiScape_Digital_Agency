@@ -1,0 +1,259 @@
+/** About Us Banner Main Section */
+.about_us_banner_main_section{
+
+    width: 100%;
+    height: auto;
+
+}
+
+/** About Us Banner Inner Section */
+.about_us_banner_main_section > .about_us_inner_banner_section{
+
+    width: 100%;
+    height: 40rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/** About Us Details Box */
+.about_us_banner_main_section .about_us_inner_banner_section > .about_us_details_box{
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+} 
+
+/** Span */
+.about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > span{
+
+    display: inline-flex;
+    font-size: 90px;
+    text-align: center;
+    font-family: var(--font1);
+
+}
+
+/** Title */
+.about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > h2{
+
+    font-size: 170px;
+    text-align: center;
+    font-family: var(--font3);
+    line-height: 130px;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    background-image: linear-gradient(to top, var(--color30), var(--color1));
+    margin-bottom: 30px;
+    padding: 0px 0px 20px 0px;
+
+}
+
+/** Dekstop Supporting Highlight Div */
+.about_us_details_box > .desktop_supporting_highlight_div{
+
+    width: 1000px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 50px;
+
+}
+
+/** Desktop Inner Supporiting Highlight Div */
+.desktop_supporting_highlight_div > .desktop_inner_supporting_highlight_div{
+
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    gap: 30px;
+    
+
+}
+
+/** Desktop Supporting Highlight List */
+.desktop_supporting_highlight_div .desktop_inner_supporting_highlight_div > .desktoop_ul{
+
+    display: flex;
+    align-items: center;
+    gap: 30px;;
+    animation: scroller_list 20s linear infinite;
+
+}
+
+@keyframes scroller_list {
+
+    from {
+
+        transform: translateX(0%);
+
+    }
+
+    to {
+
+        transform: translateX(-100%);
+
+    }
+
+}
+
+.desktop_inner_supporting_highlight_div .desktoop_ul > ul{
+
+    display: flex;
+    gap: 30px;
+    list-style-type: none;
+
+}
+
+.desktop_supporting_highlight_div ul > li{
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--color1);
+    width: 200px;
+    height: 30px;
+    border-radius: 50px;
+
+}
+
+.desktop_supporting_highlight_div ul li > span{
+
+    font-size: 15px;
+    font-family: var(--font16);
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** About Us Banner Main Section */
+    .about_us_banner_main_section{
+
+        overflow: hidden;
+
+    }
+
+    /** About Us Banner Inner Section */
+    .about_us_banner_main_section > .about_us_inner_banner_section{
+
+        height: 60rem;
+
+    }
+
+     .about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > span{
+
+        display: inline-flex;
+        font-size: 3rem;
+        text-align: center;
+        font-family: var(--font1);
+
+    }
+
+    .about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > h2{
+
+        font-size: 10rem;
+        line-height: 8rem;
+        margin-bottom: 50px;
+        width: 100%;
+        padding: 0px 0px 30px 0px;
+        height: auto;
+
+    }
+
+    /** Desktop Highlight Supporting Div */
+    .about_us_details_box > .desktop_supporting_highlight_div{
+
+        width: 1200px;
+        height: auto;
+
+    }
+
+    .desktop_supporting_highlight_div ul > li{
+
+        width: 400px;
+        height: 50px;
+
+    }
+
+    .desktop_supporting_highlight_div ul li > span{
+
+        font-size: 1.5rem;
+        font-family: var(--font16);
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** About Us Banner Main Section */
+    .about_us_banner_main_section{
+
+       overflow: hidden;
+
+    }
+
+    /** About Us Banner Inner Section */
+    .about_us_banner_main_section > .about_us_inner_banner_section{
+
+        width: 100%;
+        height: 30rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > span{
+
+        display: inline-flex;
+        font-size: 30px;
+        text-align: center;
+        font-family: var(--font1);
+
+    }
+
+    .about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > h2{
+
+        font-size: 3.85rem;
+        line-height: 3.7rem;
+        margin-bottom: 50px;
+        width: 28rem;
+        height: auto;
+
+    }
+
+    /** Desktop Highlight Supporting Div */
+    .about_us_details_box > .desktop_supporting_highlight_div{
+
+        height: 30px;
+
+    }
+
+    .desktop_supporting_highlight_div ul > li{
+
+        width: 230px;
+
+    }
+
+    .desktop_supporting_highlight_div ul li > span{
+
+        font-size: 1rem;
+        font-family: var(--font16);
+
+    }
+
+}

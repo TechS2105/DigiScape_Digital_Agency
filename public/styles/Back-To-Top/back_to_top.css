@@ -1,0 +1,109 @@
+/** Back To Top Main Section */
+.back_to_top_main_section{
+
+    width: 30px;
+    height: 300px;
+    /* background-color: var(--color4); */
+    background-image: linear-gradient(50deg, var(--color1) 50%, var(--color4));
+    border-radius: 50px;
+    corner-shape: scoop;
+    position: fixed;
+    bottom: 100px;
+    right: 10px;
+    z-index: 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.8s ease;
+    transform: scale(0);
+
+}
+
+.back_to_top_main_section:hover{
+
+   /* background-color: var(--color1); */
+   background-image: linear-gradient(50deg, var(--color4), var(--color1) 50%);
+   corner-shape: bevel;
+
+}
+
+/** Back To Top Inner Box */
+.back_to_top_main_section > .inner_back_to_top{
+
+    transform: rotate(-90deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 20px;
+
+}
+
+.back_to_top_main_section .inner_back_to_top > span{
+
+    white-space: nowrap;
+    font-family: var(--font1);
+    letter-spacing: 2px;
+    font-size: 15px;
+    text-transform: uppercase;
+    color: var(--color30);
+    transition: all 0.8s ease;
+
+}
+
+.back_to_top_main_section:hover .inner_back_to_top > span{
+
+    letter-spacing: 2px;
+    transform: translateX(-70px);
+    color: var(--color30);
+    font-size: 13px;
+    position: relative;
+
+}
+
+.back_to_top_main_section .inner_back_to_top > span::after{
+
+    position: absolute;
+    top: 8px;
+    left: 0px;
+    transform: translate(-50%, -50%);
+    width: 0px;
+    height: 1.7px;
+    content: "";
+    background-color: var(--color30);
+    transition: all 0.8s ease;
+    opacity: 0;
+
+}
+
+.back_to_top_main_section:hover .inner_back_to_top > span::after{
+
+    left: 190px;
+    width: 80%;
+    opacity: 1;
+
+}
+
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** Scroll To Top Main Section */
+    .back_to_top_main_section{
+
+        display: none;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** Scroll To Top Main Section */
+    .back_to_top_main_section{
+
+        display: none;
+
+    }
+
+}

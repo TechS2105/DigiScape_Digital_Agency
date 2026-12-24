@@ -9,12 +9,12 @@ header{
     background-color: var(--color12);
     corner-shape: round;
     border-radius: 50px;
-    width: 100%;
+    width: 98%;
     height: 5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 10px;
+    margin: 10px auto;
     overflow: hidden;
     position: sticky;
     top: 10px;
@@ -250,6 +250,8 @@ header .nav_menus > .inner_nav_menus_box.toggle_desktop_nav{
     header{
 
         height: 4rem;
+        z-index: 999;
+        width: 95%;
 
     }
 

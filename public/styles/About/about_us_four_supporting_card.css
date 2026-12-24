@@ -1,0 +1,173 @@
+/** About Us Four Supporting Card Main Section */
+.about_us_four_supporting_card_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    padding: 20px 0px;
+
+}
+
+/** About Us Inner Four Supporting Card Section */
+.about_us_four_supporting_card_main_section > .about_us_inner_four_supporting_card_section{
+
+    width: 100%;
+    height: 20rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+}
+
+/** Card Box */
+.about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section > .card_box{
+
+    width: 25%;
+    height: 100%;
+    border-right: 1px solid var(--color1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+
+}
+
+.about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section > .card_box:nth-child(4){
+
+    border-right: none;
+
+}
+
+/** Icon */
+.about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box > i{
+
+    font-size: 50px;
+    color: var(--color4);
+
+}
+
+.about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box:nth-child(odd) > i{
+
+    color: var(--color1);
+
+}
+
+/** Title */
+.about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box > h3{
+
+    font-size: 20px;
+    line-height: 40px;
+    text-align: center;
+    font-family: var(--font1);
+    letter-spacing: 1px;
+
+}
+
+/** Para */
+.about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box > p{
+
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+    font-family: var(--font16);
+    letter-spacing: 1px;
+    width: 300px;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** About Us Four Supporting Card Main Section */
+    .about_us_four_supporting_card_main_section{
+
+        margin-bottom: 20px;
+
+    }
+
+    /** About Us Inner Four Supporting Card Section */
+    .about_us_four_supporting_card_main_section > .about_us_inner_four_supporting_card_section{
+
+        flex-wrap: wrap;
+        height: auto;
+        gap: 30px;
+
+    }
+
+    /** Card Box */
+    .about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section > .card_box{
+
+        height: 50vmin;
+        width: 48%;
+        box-shadow: 2px 2px 10px #0b10203f;
+        border-right: none;
+        gap: 20px;
+
+    }
+
+    /** Card Title */
+    .about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box > h3{
+
+        font-size: 3.5vmin;
+
+    }
+
+    /** Card Para */
+    .about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box > p{
+
+        font-size: 2vmin;
+        line-height: 3vmin;
+        width: 80%;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** About Us Four Supporting Card Main Section */
+    .about_us_four_supporting_card_main_section{
+
+        margin-bottom: 20px;
+
+    }
+
+    /** About Us Inner Four Supporting Card Section */
+    .about_us_four_supporting_card_main_section > .about_us_inner_four_supporting_card_section{
+
+        flex-wrap: wrap;
+        height: auto;
+        gap: 30px;
+
+    }
+
+    /** Card Box */
+    .about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section > .card_box{
+
+        height: 60vmin;
+        width: 100%;
+        box-shadow: 2px 2px 10px #0b10203f;
+        border-right: none;
+
+    }
+
+    /** Card Title */
+    .about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box > h3{
+
+        font-size: 6vmin;
+
+    }
+
+    /** Card Para */
+    .about_us_four_supporting_card_main_section .about_us_inner_four_supporting_card_section .card_box > p{
+
+        font-size: 4vmin;
+        line-height: 5vmin;
+
+    }
+
+}
