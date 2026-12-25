@@ -147,14 +147,14 @@
     /** About Us Banner Inner Section */
     .about_us_banner_main_section > .about_us_inner_banner_section{
 
-        height: 60rem;
+        height: 90vmin;
 
     }
 
      .about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > span{
 
         display: inline-flex;
-        font-size: 3rem;
+        font-size: 6vmin;
         text-align: center;
         font-family: var(--font1);
 
@@ -162,10 +162,10 @@
 
     .about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > h2{
 
-        font-size: 10rem;
-        line-height: 8rem;
+        font-size: 16vmin;
+        line-height: 14vmin;
         margin-bottom: 50px;
-        width: 100%;
+        width: 130vmin;
         padding: 0px 0px 30px 0px;
         height: auto;
 
@@ -188,7 +188,7 @@
 
     .desktop_supporting_highlight_div ul li > span{
 
-        font-size: 1.5rem;
+        font-size: 2.5vmin;
         font-family: var(--font16);
 
     }
@@ -228,10 +228,10 @@
 
     .about_us_banner_main_section .about_us_inner_banner_section .about_us_details_box > h2{
 
-        font-size: 3.85rem;
-        line-height: 3.7rem;
+        font-size: 15vmin;
+        line-height: 14vmin;
         margin-bottom: 50px;
-        width: 28rem;
+        width: 27rem;
         height: auto;
 
     }
