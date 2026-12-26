@@ -1,0 +1,137 @@
+/** About Us Infinite Scroller Main Section */
+.about_us_infinite_scroller_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 50px;
+
+}
+
+/** About Us Infinite Scroller Inner Section */
+.about_us_infinite_scroller_main_section > .inner_about_us_infinite_scroller_section{
+
+    /* width: 100%; */
+    height: 10rem;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 50px;
+
+}
+
+/** About Us Infinite Scroller List */
+.about_us_infinite_scroller_main_section .inner_about_us_infinite_scroller_section > .about_us_scroller_list_div{
+
+    animation: about_us_infinite_scroller 50s linear infinite;
+    
+}
+
+@keyframes about_us_infinite_scroller {
+    
+    from{
+
+        transform: translate(0%);
+
+    }to{
+
+        transform: translate(-100%);
+
+    }
+
+}
+
+.inner_about_us_infinite_scroller_section .about_us_scroller_list_div > ul{
+
+    display: inline-flex;
+    align-items: center;
+    list-style-type: none;
+    gap: 50px;
+
+}
+
+.inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li{
+
+    font-family: var(--font8);
+    text-transform: uppercase;
+    font-size: 150px;
+
+}
+
+.inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li:nth-child(3){
+
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px;
+    -webkit-text-stroke-color: var(--color1);
+
+}
+
+.inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li:nth-child(7){
+
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px;
+    -webkit-text-stroke-color: var(--color1);
+
+}
+
+.inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > span{
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    width: 100px;
+
+}
+
+.inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul span > i{
+
+    font-size: 70px;
+
+}
+
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** Infinite Scroller Inner Section */
+    .about_us_infinite_scroller_main_section > .inner_about_us_infinite_scroller_section{
+
+        gap: 6vmin;
+
+    }
+
+     /** Infinite Scroller List */
+    .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li{
+
+        font-size: 20vmin;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** Infinite Scroller Inner Section */
+    .about_us_infinite_scroller_main_section > .inner_about_us_infinite_scroller_section{
+
+        height: 20vmin;
+        gap: 15vmin;
+
+    }
+
+    /** Infinite Scroller List */
+    .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li{
+
+        font-size: 25vmin;
+
+    }
+
+    /** Infinite Scroller List Divider Icon */
+    .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul span > i{
+
+        font-size: 18vmin;
+
+    }
+
+}
