@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glass city in 3D</title>
+<meta name="claude:search" content="A rotating 3D model of ribbed glass towers and staircases in purple and teal. Drag to orbit, zoom, pause the rotation or change its speed.">
+<style>
+:root{color-scheme:dark;--bg:#05020f;--ink:#dffaff;--line:#2bd9ff66;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#2a0d66,var(--bg) 70%);color:var(--ink);font:14px system-ui,sans-serif}
+canvas{display:block;touch-action:none}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);white-space:nowrap}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+input{width:90px;accent-color:#6a12d9}
+</style>
+</head>
+<body>
+<div id="bar">
+<button id="play">Pause</button>
+<label>Speed <input id="speed" type="range" min="0.3" max="6" step="0.1" value="1.5"></label>
+<button id="reset">Reset view</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(22,1,1,400);
+
+const vs=`varying vec3 p,n,w;void main(){p=position;n=normal;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`;
+const fs=`uniform float o,tint,t;varying vec3 p,n,w;
+void main(){
+ float h=clamp(w.y/13.,0.,1.);
+ vec3 c=mix(vec3(.08,0.,.3),vec3(.42,.05,.82),smoothstep(0.,.4,h));
+ c=mix(c,vec3(.68,.55,.86),smoothstep(.65,1.,h));
+ float teal=smoothstep(0.,7.,w.x+w.y*.35-2.)*tint;
+ c=mix(c,mix(vec3(.12,.25,.55),vec3(.65,.87,.87),h),teal);
+ float u=abs(n.y)>.5?p.x:(abs(n.x)>.5?p.z:p.x);
+ float rib=smoothstep(-.3,.3,sin(u*42.));
+ c*=mix(.62,1.18,rib);
+ if(abs(n.x)>.5)c*=.75;
+ if(n.y>.5)c=mix(c,vec3(.55,.3,.95),.3);
+ c*=.8;
+ c+=vec3(.1,.9,1.)*exp(-4.*abs(w.y-mod(t*3.,20.)));
+ vec2 cell=floor(vec2(u*5.25,w.y*4.));
+ float r=fract(sin(dot(cell,vec2(12.9,78.2)))*43758.5);
+ c+=vec3(.2,.8,1.)*step(.965,r)*rib*(.5+.5*sin(t*2.+r*90.));
+ gl_FragColor=vec4(c,clamp(o+rib*.1+(1.-h)*.12,0.,1.));
+}`;
+const T={value:0};
+const mat=(o,tint=1)=>new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:{o:{value:o},tint:{value:tint},t:T},transparent:true,depthWrite:o>.8});
+const edge=new THREE.LineBasicMaterial({color:0x3ff0ff,transparent:true,opacity:.7,blending:THREE.AdditiveBlending});
+
+const city=new THREE.Group();scene.add(city);
+function box(x,y,z,w,h,d,m){
+ const g=new THREE.BoxGeometry(w,h,d),b=new THREE.Mesh(g,m);
+ b.position.set(x,y,z);
+ b.add(new THREE.LineSegments(new THREE.EdgesGeometry(g),edge));
+ city.add(b);return b;
+}
+// left, right, top (pixels in the source image), front z, depth, opacity
+[[1215,1730,80,-1,3.6,.55],[1025,1365,285,.2,2.6,.78],[1045,1210,378,.5,1.6,.82],
+[750,1040,488,.3,2.4,.68],[550,762,702,-.2,2,.55],[1420,1745,470,-.4,2.8,.5],
+[1200,1637,718,2,3,.8],[250,556,870,2.2,3.4,.82],[556,800,862,1,2.6,.5],
+[1620,1850,840,0,2.6,.6],[1750,1928,875,.8,2.8,.6],[1510,1850,1105,2.8,2.6,.72],
+[1370,1735,1215,4,2.4,.82],[1735,1928,1250,3.6,2.6,.75],[690,1370,1325,4.6,2.6,.9],
+[410,750,1225,4,2.4,.88],[800,1200,880,.6,3,.85]
+].forEach(([l,r,t,z,d,o])=>{
+ const h=(1453-t)/100;
+ box(((l+r)/2-1090)/100,h/2,z-d/2,(r-l)/100,h,d,mat(o));
+});
+// main staircase: climbs from front left to the upper tower, then continues behind
+const step=mat(.93,.25),lip=new THREE.MeshBasicMaterial({color:0x5ff6ff});
+function stairs(n,a,b){
+ for(let i=0;i<n;i++){
+  const t=i/(n-1),v=k=>a[k]+(b[k]-a[k])*t;
+  const x=v(0),y=v(1),z=v(2),w=v(3);
+  box(x,y-.2,z-.3,w,.4,.7,step);
+  const l=new THREE.Mesh(new THREE.BoxGeometry(w,.05,.08),lip);
+  l.position.set(x,y,z+.07);city.add(l);
+ }
+}
+
+// mirrored copy under a tinted floor gives the reflection
+const mirror=city.clone();mirror.scale.y=-1;mirror.traverse(q=>q.renderOrder=-2);scene.add(mirror);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(26,64),new THREE.MeshBasicMaterial({color:0x07031a,transparent:true,opacity:.78,depthWrite:false}));
+floor.rotation.x=-Math.PI/2;floor.renderOrder=-1;scene.add(floor);
+scene.add(new THREE.GridHelper(52,40,0x6a2bff,0x26125c));
+const glow=(color,opacity)=>new THREE.MeshBasicMaterial({color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false});
+// orbiting halo rings
+const rings=[[11.5,3,0x2bd9ff],[13,7,0xb04bff],[9,12,0x2bd9ff]].map(([r,y,c],i)=>{
+ const m=new THREE.Mesh(new THREE.TorusGeometry(r,.04,8,128,Math.PI*1.6),glow(c,.8));
+ m.rotation.x=Math.PI/2+(i-1)*.12;m.position.y=y;scene.add(m);return m;
+});
+// rising data motes
+const pts=new Float32Array(1500);
+for(let i=0;i<1500;i+=3){pts[i]=Math.random()*36-18;pts[i+1]=Math.random()*20;pts[i+2]=Math.random()*30-15;}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pts,3));
+const motes=new THREE.Points(pg,new THREE.PointsMaterial({color:0x7ff4ff,size:.09,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
+scene.add(motes);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(ms){
+ const s=calm?0:ms/1000;T.value=s;
+ rings.forEach((m,i)=>m.rotation.z=s*(i%2?-.35:.25));
+ motes.position.y=(s*.4)%2;
+}
+const ctl=new THREE.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.enablePan=false;
+ctl.minPolarAngle=.6;ctl.maxPolarAngle=1.62;
+ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ctl.autoRotateSpeed=1.5;
+function reset(){
+ const a=cam.aspect,dist=Math.max(16/.388,20/(.388*a));
+ ctl.target.set(0,6.4,0);
+ cam.position.set(-dist*.17,6.4+dist*.09,dist*.98);
+ ctl.minDistance=dist*.5;ctl.maxDistance=dist*1.6;ctl.update();
+}
+function size(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();reset();}
+addEventListener('resize',size);size();
+const $=id=>document.getElementById(id);
+const label=()=>$('play').textContent=ctl.autoRotate?'Pause':'Rotate';
+$('play').onclick=()=>{ctl.autoRotate=!ctl.autoRotate;label();};
+$('speed').oninput=e=>ctl.autoRotateSpeed=+e.target.value;
+$('reset').onclick=reset;label();
+R.setAnimationLoop(ms=>{animate(ms);ctl.update();R.render(scene,cam);});
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Robot 3D model</title>
+<meta name="claude:search" content="An interactive 3D model of a small white and charcoal robot with a round helmet and dark visor. Drag the robot to move it over the floor with its shadow, drag the background to rotate, and scroll or pinch to zoom.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;--bg:#F4F3ED;--ink:#353132;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;display:flex;flex-direction:column}
+#v{position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas{display:block}
+@font-face{font-family:'Clash Display';src:local('ClashDisplay-Semibold'),url('ClashDisplay-Semibold.otf') format('opentype'),url('ClashDisplay-Regular.otf') format('opentype');font-display:swap}
+.mq{position:fixed;inset:0;display:flex;align-items:center;overflow:hidden;pointer-events:none;opacity:.14}
+.mq div{display:flex;flex:none;white-space:nowrap;animation:mq 30s linear infinite}
+.mq span{font:normal clamp(64px,22vmin,260px)/1.1 'Clash Display','Arial Black',sans-serif;text-transform:uppercase;padding-right:.5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style></head><body>
+<div class="mq" aria-hidden="true"><div><span>Mission &amp; Vision •</span><span>Mission &amp; Vision •</span><span>Mission &amp; Vision •</span><span>Mission &amp; Vision •</span><span>Mission &amp; Vision •</span><span>Mission &amp; Vision •</span></div></div>
+<div id="v"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE,box=document.getElementById('v'),scene=new T.Scene(),robot=new T.Group();scene.add(robot);
+const cam=new T.PerspectiveCamera(28,1,.1,200),R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(R.domElement);
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.ShadowMaterial({opacity:.3}));floor.rotation.x=-Math.PI/2;floor.position.y=-.1;floor.receiveShadow=true;scene.add(floor);
+const mat=(color,roughness,metalness=.1)=>new T.MeshStandardMaterial({color,roughness,metalness,side:T.DoubleSide});
+const W=mat(0xd9dbdc,.22),D=mat(0x332f30,.25,.25),V=mat(0x222224,.35,.45),G=mat(0xaeb2b3,.4);
+function add(g,m,x=0,y=0,z=0,p=robot){const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
+const ball=r=>new T.SphereGeometry(r,48,32),cyl=(a,b,h)=>new T.CylinderGeometry(a,b,h,40),ring=(r,t)=>new T.TorusGeometry(r,t,12,48);
+function surf(fn,m,p){const g=new T.PlaneGeometry(1,1,60,24),a=g.attributes.position;
+ for(let i=0;i<a.count;i++){const v=fn(a.getX(i)*2,a.getY(i)*2);a.setXYZ(i,v[0],v[1],v[2])}g.computeVertexNormals();return add(g,m,0,0,0,p)}
+const lathe=(pts,m,y,sz)=>{const o=add(new T.LatheGeometry(pts.map(q=>new T.Vector2(q[0],q[1])),48),m,0,y);o.scale.z=sz;return o};
+const tube=(pts,r,m)=>{add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q=>new T.Vector3(...q)),false,'catmullrom',.2),64,r,12),m);[pts[0],pts[pts.length-1]].forEach(q=>add(ball(r),m,...q))};
+
+const head=new T.Group();head.position.y=7.75;robot.add(head);
+add(ball(2.72),W,0,0,0,head);
+surf((u,v)=>{const a=u*1.55,h=.24+.31*Math.sqrt(Math.max(0,Math.cos(u*Math.PI/2))),e=.02+v*h,r=2.8+.06*(1-v*v);
+ return[r*Math.cos(e)*Math.sin(a),r*Math.sin(e),r*Math.cos(e)*Math.cos(a)]},V,head);
+const strip=(w,t0,t1,r,m)=>surf((u,v)=>{const s=u*w,t=(t0+t1)/2+v*(t1-t0)/2;return[r*Math.sin(s),r*Math.cos(s)*Math.cos(t),r*Math.cos(s)*Math.sin(t)]},m,head);
+strip(.25,-1.9,1.05,2.75,D);strip(.09,.4,.8,2.8,W);
+for(const s of[-1,1]){[[cyl(.79,.79,.3),D,2.68],[cyl(.68,.68,.34),W,2.72],[cyl(.57,.57,.38),G,2.74],[cyl(.11,.11,.42),D,2.75]].forEach(([g,m,x])=>add(g,m,s*x,0,0,head).rotation.z=Math.PI/2)}
+
+add(ring(1.15,.13),D,0,5.14).rotation.x=Math.PI/2;
+lathe([[0,0],[.9,.02],[1.35,.25],[1.62,1],[1.75,2.2],[1.65,2.8],[1.25,3.08],[0,3.12]],W,2.05,.82);
+tube([[-.85,3.75,1.38],[-.9,4.35,1.35],[-.6,4.6,1.33],[.6,4.6,1.33],[.9,4.35,1.35],[.85,3.75,1.38]],.13,D);
+add(ring(.95,.12),D,0,2.02).rotation.x=Math.PI/2;
+lathe([[0,0],[.6,.02],[.9,.2],[1.3,1.25],[1.25,1.5],[0,1.55]],W,.4,.85);
+const tab=add(cyl(.17,.17,.75),D,0,1.15,.98);tab.scale.z=.6;tab.rotation.x=.33;
+add(cyl(.45,.5,.4),D,0,.25);
+
+const arms=[];
+for(const s of[-1,1]){const x=s*2.05,n=robot.children.length;
+ add(ball(.68),W,s*1.9,4.15).scale.y=1.15;
+ add(ring(.6,.09),D,s*2.02,4.3).rotation.y=Math.PI/2;
+ add(cyl(.33,.33,.8),D,x,3.25);
+ add(cyl(.55,.55,.22),W,x,2.95);
+ add(cyl(.52,.72,1.95),W,x,1.95);
+ add(new T.BoxGeometry(.24,1.15,.55),D,s*2.67,1.8);
+ add(ring(.69,.13),D,x,1.0).rotation.x=Math.PI/2;
+ add(cyl(.64,.55,.3),W,x,.75);
+ for(const z of[-.28,.28]){add(cyl(.22,.19,.6),D,x,.38,z);add(ball(.19),D,x,.1,z)}
+ const a=new T.Group();a.position.set(s*1.9,4.15,0);robot.children.slice(n).forEach(m=>a.attach(m));robot.add(a);arms.push(a);
+}
+const upper=new T.Group();upper.position.y=2;robot.add(upper);robot.updateMatrixWorld(true);
+[...robot.children.slice(0,6),...arms].forEach(o=>upper.attach(o));
+let anim=true,time=0,last=0;
+let idle=true;
+function pose(now){const dt=Math.min(now-last,50)/1000||0;last=now;if(!anim)return;time+=dt;
+ const t=time,c=t%2.9,side=c<.5?0:c<1.7?-1:1,k=1-Math.exp(-9*dt),to=(o,p,v)=>o[p]+=(v-o[p])*k,w=f=>Math.sin(t*f);
+ idle=c<.5;
+ to(robot.position,'y',idle?.15+.15*w(2.4):0);
+ if(!idle&&!pts.size){yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));yaw-=yaw*k;to(robot.position,'x',0);to(robot.position,'z',0)}
+ const up=side<0,down=side>0;
+ to(upper.rotation,'x',up?-.08:down?.16:0);
+ to(upper.rotation,'y',idle?.12*w(.9):up?0:side*.1);to(upper.rotation,'z',idle?.045*w(1.2):0);
+ to(head.rotation,'x',idle?.09*w(1.7):up?-.42:down?.42:0);to(head.rotation,'y',idle?.45*w(.8):up?0:side*.3);to(head.rotation,'z',idle?.05*w(1.1):0);
+ arms.forEach((a,i)=>{const s=i?1:-1,point=side===s;
+  to(a.rotation,'x',idle?s*.45*w(2.4):point?(up?-.35:-.95):0);
+  to(a.rotation,'z',s*(point?(up?2.6:.45):idle?.14+.1*w(1.6):.1))})}
+
+scene.add(new T.HemisphereLight(0xffffff,0x55555c,.75));
+for(const[i,x,y,z]of[[.55,-8,14,10],[.3,12,6,4],[.35,2,8,-12]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l);
+ if(i===.55){l.position.set(-7,20,9);l.castShadow=true;l.shadow.mapSize.set(2048,2048);l.shadow.bias=-.0005;const c=l.shadow.camera;c.left=c.bottom=-20;c.right=c.top=20;c.far=60;c.updateProjectionMatrix()}}
+robot.traverse(o=>{if(o.isMesh)o.castShadow=true});
+const ray=new T.Raycaster();let moving=false;
+const hit=e=>{const b=R.domElement.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:1-(e.clientY-b.top)/b.height*2},cam);return ray.intersectObject(robot,true).length>0}
+
+let yaw,pitch,zoom,spin=true,pts=new Map(),gap=0;
+const reset=()=>{yaw=-.6;pitch=.25;zoom=1;robot.position.set(0,0,0)};reset();
+const el=R.domElement,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);moving=pts.size===1&&e.button===0&&hit(e)};
+el.onpointerup=el.onpointercancel=e=>{pts.delete(e.pointerId);gap=0;moving=false};
+el.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;pts.set(e.pointerId,e);
+ if(pts.size>1){const[a,b]=[...pts.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)zoom=clamp(zoom*gap/d,.7,2);gap=d;moving=false}
+ else if(moving){const k=2*cam.position.distanceTo(new T.Vector3(0,5.3,0))*Math.tan(Math.PI*14/180)/box.clientHeight,
+  dx=(e.clientX-o.clientX)*k,dy=(e.clientY-o.clientY)*k,p=robot.position;
+  p.x=clamp(p.x+dx*Math.cos(yaw)+dy*Math.sin(yaw),-8,8);p.z=clamp(p.z-dx*Math.sin(yaw)+dy*Math.cos(yaw),-8,8)}
+ else{yaw-=(e.clientX-o.clientX)*.01;pitch=clamp(pitch+(e.clientY-o.clientY)*.008,-1.3,1.3)}};
+el.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(1+e.deltaY*.001),.7,2)},{passive:false});
+const size=()=>{const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};
+new ResizeObserver(size).observe(box);
+const v3=new T.Vector3(),parts=[];let fd=0;
+robot.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();parts.push(o)}});
+const place=d=>{cam.position.set(d*Math.sin(yaw)*Math.cos(pitch),5.3+d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch));cam.lookAt(0,5.3,0);cam.updateMatrixWorld()};
+function edge(){let m=0;for(const o of parts){const b=o.geometry.boundingBox;for(let i=0;i<8;i++){v3.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(o.matrixWorld).project(cam);m=Math.max(m,Math.abs(v3.x),Math.abs(v3.y))}}return m}
+(function draw(now){pose(now);if(spin&&!pts.size&&(idle||!anim))yaw+=.006;
+ let d=Math.max(19,15/cam.aspect)*zoom;robot.updateMatrixWorld(true);
+ for(let i=0;i<5;i++){place(d);const m=edge();if(m<=.99)break;d*=m/.99}
+ fd=d>fd?d:fd+(d-fd)*.15;place(fd);
+ R.render(scene,cam);requestAnimationFrame(draw)})();
+</script></body></html>
