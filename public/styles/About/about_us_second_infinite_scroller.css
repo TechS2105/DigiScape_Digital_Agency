@@ -1,0 +1,124 @@
+/** About Us Second Infinite Scroller Main Section */
+.about_us_second_infinite_scroller_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    overflow: hidden;
+
+}
+
+/** About Us Inner Infinite Scroller Section */
+.about_us_second_infinite_scroller_main_section > .about_us_inner_infinite_scroller{
+
+    width: 100%;
+    height: 10rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+
+}
+
+/** Scroller Box */
+.about_us_second_infinite_scroller_main_section .about_us_inner_infinite_scroller > .about_us_scroller_box{
+
+    animation: about_us_scroller_box 100s linear infinite;
+
+}
+
+/** About Us Scroller List */
+.about_us_inner_infinite_scroller .about_us_scroller_box > ul{
+
+    list-style-type: none;
+    display: inline-flex;
+    align-items: center;
+
+}
+
+.about_us_inner_infinite_scroller .about_us_scroller_box ul > li{
+
+    font-size: 200px;
+    letter-spacing: 10px;
+    font-family: var(--font3);
+    text-transform: uppercase;
+
+}
+
+.about_us_inner_infinite_scroller .about_us_scroller_box ul > li:nth-child(3){
+
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px;
+    -webkit-text-stroke-color: var(--color1);
+
+}
+
+.about_us_inner_infinite_scroller .about_us_scroller_box ul > li:nth-child(7){
+
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 2px;
+    -webkit-text-stroke-color: var(--color1);
+
+}
+
+/** Scroller Icon */
+.about_us_inner_infinite_scroller .about_us_scroller_box ul > i{
+
+    font-size: 50px;
+    margin: 0px 50px;
+
+}
+
+@keyframes about_us_scroller_box {
+    
+    from{
+
+        transform: translateX(0%);
+
+    }to{
+
+        transform: translateX(-100%);
+
+    }
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** Scroller Icon */
+    .about_us_inner_infinite_scroller .about_us_scroller_box ul > i{
+
+        font-size: 20vmin;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** About Us Inner Infinite Scroller Section */
+    .about_us_second_infinite_scroller_main_section > .about_us_inner_infinite_scroller{
+
+        height: 20vmin;
+
+    }
+
+    /** About Us Scroller List */
+    .about_us_inner_infinite_scroller .about_us_scroller_box ul > li{
+
+        font-size: 25vmin;
+        letter-spacing: 2px;
+
+    }
+
+    /** Scroller Icon */
+    .about_us_inner_infinite_scroller .about_us_scroller_box ul > i{
+
+        font-size: 10vmin;
+
+    }
+
+}

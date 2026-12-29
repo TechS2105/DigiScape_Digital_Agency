@@ -14,7 +14,7 @@
 
     /* width: 100%; */
     height: 10rem;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     white-space: nowrap;
     gap: 50px;
@@ -47,22 +47,22 @@
     display: inline-flex;
     align-items: center;
     list-style-type: none;
-    gap: 50px;
 
 }
 
 .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li{
 
-    font-family: var(--font8);
+    font-family: var(--font3);
     text-transform: uppercase;
-    font-size: 150px;
+    font-size: 200px;
+    letter-spacing: 10px;
 
 }
 
 .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li:nth-child(3){
 
     -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 1px;
+    -webkit-text-stroke: 2px;
     -webkit-text-stroke-color: var(--color1);
 
 }
@@ -70,7 +70,7 @@
 .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li:nth-child(7){
 
     -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 1px;
+    -webkit-text-stroke: 2px;
     -webkit-text-stroke-color: var(--color1);
 
 }
@@ -82,6 +82,7 @@
     justify-content: center;
     height: 100px;
     width: 100px;
+    margin: 0px 50px;
 
 }
 
@@ -116,7 +117,6 @@
     .about_us_infinite_scroller_main_section > .inner_about_us_infinite_scroller_section{
 
         height: 20vmin;
-        gap: 15vmin;
 
     }
 
@@ -124,13 +124,14 @@
     .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul > li{
 
         font-size: 25vmin;
+        letter-spacing: 2px;
 
     }
 
     /** Infinite Scroller List Divider Icon */
     .inner_about_us_infinite_scroller_section .about_us_scroller_list_div ul span > i{
 
-        font-size: 18vmin;
+        font-size: 10vmin;
 
     }
 
