@@ -1,0 +1,391 @@
+/** About Us Our Team Main Section */
+.about_us_our_team_main_section{
+
+    width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+
+}
+
+/** About Us Our Team Inner Section */
+.about_us_our_team_main_section > .about_us_our_team_inner_section{
+
+    width: 100%;
+    height: 100%;
+
+}
+
+/** About Us Our Team Info Section */
+.about_us_our_team_inner_section > .about_us_our_team_info_section{
+
+    width: 100%;
+    height: 25rem;
+    /* background-color: aqua; */
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+
+}
+
+/** About Us Our Team Inner Info Section */
+.about_us_our_team_info_section > .about_us_our_team_inner_info_section{
+
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+
+}
+
+/** Span */
+.about_us_our_team_info_section .about_us_our_team_inner_info_section > span{
+
+    font-size: 18px;
+    font-family: var(--font16);
+
+}
+
+/** Title */
+.about_us_our_team_info_section .about_us_our_team_inner_info_section > h2{
+
+    font-size: 100px;
+    line-height: 90px;
+    width: 80%;
+    font-family: var(--font3);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+
+}
+
+/** Para */
+.about_us_our_team_info_section .about_us_our_team_inner_info_section > p{
+
+    font-size: 15px;
+    width: 50%;
+    font-family: var(--font10);
+
+}
+
+/** About Us Our Team Member Swiper Section */
+.about_us_our_team_main_section .about_us_our_team_inner_section > .about_us_our_team_member_swiper_section{
+
+    width: 100%;
+    height: 40rem;
+    margin-top: 50px;
+    overflow: hidden;
+
+}
+
+/** ABout Us Our Team Member Swiper Wrapper Section */
+.about_us_our_team_member_swiper_section > .about_us_our_team_member_swiper_wrapper_section{
+
+    display: flex;
+    height: 100%;
+
+}
+
+/** About Us Our Team Member Swiper Slider Section */
+.about_us_our_team_member_swiper_wrapper_section > .about_us_our_team_member_swiper_slider_section{
+
+    width: 40%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    border-radius: 20px;
+
+}
+
+/** Image Box */
+.about_us_our_team_member_swiper_wrapper_section .about_us_our_team_member_swiper_slider_section > .member_image_box{
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+}
+
+.about_us_our_team_member_swiper_wrapper_section .about_us_our_team_member_swiper_slider_section .member_image_box > img{
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: all 0.8s ease;
+
+}
+
+.about_us_our_team_member_swiper_wrapper_section .about_us_our_team_member_swiper_slider_section:hover .member_image_box > img{
+
+    transform: scale(3) translate(110px, 50px);
+    filter: grayscale() sepia(20%) brightness(70%);
+
+}
+
+/** Member Details Box */
+.about_us_our_team_member_swiper_wrapper_section .about_us_our_team_member_swiper_slider_section > .member_details_info{
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    /* background-color: aliceblue; */
+    transform: translateY(500px);
+    transition: all 0.8s ease;
+
+}
+
+.about_us_our_team_member_swiper_wrapper_section .about_us_our_team_member_swiper_slider_section:hover > .member_details_info{
+
+    transform: translateY(0px);
+
+}
+
+/** Member Details Inner Info */
+.member_details_info > .member_details_inner_info{
+
+    margin-left: 10px;
+    margin-bottom: 20px;
+
+}
+
+.member_details_info .member_details_inner_info > h4{
+
+    font-size: 60px;
+    font-family: var(--font3);
+    color: var(--color30);
+    letter-spacing: 1px;
+
+}
+
+.member_details_info .member_details_inner_info > ul{
+
+    display: flex;
+    margin-bottom: 10px;
+    list-style-type: none;
+    gap: 20px;
+    padding: 5px 5px 5px 5px;
+    width: max-content;
+    height: 30px;
+
+}
+
+.member_details_info .member_details_inner_info ul li > a{
+
+    text-decoration: none;
+    color: var(--color30);
+    font-family: var(--font1);
+    letter-spacing: 1px;
+    font-size: 17px;
+    position: relative;
+
+} 
+
+.member_details_info .member_details_inner_info ul li > a::after{
+
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background-color: var(--color30);
+    content: "";
+    transition: all 0.5s ease;
+
+}
+
+.member_details_info .member_details_inner_info ul li > a:hover::after{
+
+    width: 50%;
+
+}
+
+.member_details_info .member_details_inner_info > span{
+
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-family: var(--font1);
+    color: var(--color30);
+    width: 500px;
+    padding: 5px 0px 5px 10px;
+    letter-spacing: 1px;
+    display: inline-flex;
+    background-image: linear-gradient(250deg, var(--color30), var(--color4));
+
+}
+
+.member_details_info .member_details_inner_info > p{
+
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-family: var(--font1);
+    width: 550px;
+    color: var(--color30);
+    letter-spacing: 1px;
+
+}
+
+/** Member Expertise Infinite Scroller Section  */
+.member_details_info .member_details_inner_info > .team_member_expertise_infinite_scroller_section{
+
+    display: block;
+    white-space: nowrap;
+    width: 550px;
+    overflow: hidden;
+    border: 1px solid var(--color30);
+    box-sizing: border-box;
+
+}
+
+.team_member_expertise_scroller_track{
+
+    display: flex;
+    width: max-content;
+    animation: team_member_scroller 20s linear infinite;
+
+}
+
+.team_member_expertise_scroller_track > .team_member_expertise_inner_infinite_scroller{
+
+    flex: 0 0 auto;
+    width: max-content;
+
+}
+
+@keyframes team_member_scroller {
+
+    to{
+
+        transform: translateX(-50%);
+    }
+
+}
+
+.member_details_info .team_member_expertise_infinite_scroller_section .team_member_expertise_inner_infinite_scroller > ul{
+
+    display: flex;
+    align-items: center;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+
+}
+
+.member_details_info .team_member_expertise_infinite_scroller_section .team_member_expertise_inner_infinite_scroller ul > li{
+
+    color: var(--color30);
+    font-family: var(--font1);
+    letter-spacing: 1px;
+    font-size: 15px;
+
+}
+
+.member_details_info .team_member_expertise_infinite_scroller_section .team_member_expertise_inner_infinite_scroller ul > i{
+
+    color: var(--color30);
+    margin-left: 20px;
+    margin-right: 20px;
+    font-size: 10px;
+
+}
+
+/** Tablet View */
+@media screen and (min-width: 768px) and (max-width: 1440px){
+
+    /** About Us Our Team Info Section */
+    .about_us_our_team_main_section .about_us_our_team_inner_section > .about_us_our_team_info_section{
+
+        height: 35vmin;
+        margin-top: 10vmin;
+        
+
+    }
+
+    .about_us_our_team_info_section > .about_us_our_team_inner_info_section{
+
+        margin-right: 0px;
+
+    }
+
+    /** Span */
+    .about_us_our_team_info_section .about_us_our_team_inner_info_section > span{
+
+        font-size: 3vmin;
+        margin-bottom: 10px;
+
+    }
+
+    /** Title */
+    .about_us_our_team_info_section .about_us_our_team_inner_info_section > h2{
+
+        font-size: 7vmin;
+        line-height: 7vmin;
+        width: 90%;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+
+    }
+
+    /** Para */
+    .about_us_our_team_info_section .about_us_our_team_inner_info_section > p{
+
+        width: 80%;
+        font-size: 2.5vmin;
+        line-height: 4vmin;
+
+    }
+
+}
+
+/** Mobile View */
+@media screen and (max-width: 486px){
+
+    /** About Us Our Team Info Section */
+    .about_us_our_team_main_section .about_us_our_team_inner_section > .about_us_our_team_info_section{
+
+        height: 65vmin;
+        
+
+    }
+
+    .about_us_our_team_info_section > .about_us_our_team_inner_info_section{
+
+        margin-right: 0px;
+
+    }
+
+    /** Span */
+    .about_us_our_team_info_section .about_us_our_team_inner_info_section > span{
+
+        font-size: 4vmin;
+
+    }
+
+    /** Title */
+    .about_us_our_team_info_section .about_us_our_team_inner_info_section > h2{
+
+        font-size: 8vmin;
+        line-height: 9vmin;
+        width: 100%;
+        letter-spacing: 1px;
+
+    }
+
+    /** Para */
+    .about_us_our_team_info_section .about_us_our_team_inner_info_section > p{
+
+        width: 90%;
+        font-size: 3.4vmin;
+        line-height: 5vmin;
+
+    }
+
+}

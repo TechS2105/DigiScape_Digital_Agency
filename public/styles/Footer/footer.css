@@ -524,10 +524,17 @@ footer > .footer_div{
 
     }
 
+    /** Footer Card Section First Card Title */
+    .f_c1 .f_c1_inner_box > h2{
+
+        font-size: 5vmin;
+
+    }
+
     /** Footer Card Section First Card Para */
     .f_c1 .f_c1_inner_box > p{
 
-        font-size: 0.98rem;
+        font-size: 1.8vmin;
         width: 80%;
 
     }
@@ -539,10 +546,17 @@ footer > .footer_div{
 
     }
 
+    /** Title */
+    .f_c2 .f_c2_inner_box > h2{
+
+        font-size: 5vmin;
+
+    }
+
     /** List */
     .f_c2 .f_c2_inner_box ul li > a{
 
-        font-size: 1.1rem;
+        font-size: 2vmin;
 
     }
 
@@ -553,10 +567,17 @@ footer > .footer_div{
 
     }
 
+    /** Title */
+    .f_c3 .f_c3_inner_box > h2{
+
+        font-size: 5vmin;
+
+    }
+
     /** List */
     .f_c3 .f_c3_inner_box ul li > a{
 
-        font-size: 1.1rem;
+        font-size: 2vmin;
 
     }
 
@@ -571,8 +592,8 @@ footer > .footer_div{
     /** Footer Contact Us Title */
     .footer_contact_us_section .footer_inner_contact_us_div > h2{
 
-        font-size: 110px;
-        line-height: 110px;
+        font-size: 13vmin;
+        line-height: 11vmin;
         margin-left: 20px;
 
     }
@@ -586,7 +607,7 @@ footer > .footer_div{
 
     .footer_contact_us_section .footer_inner_contact_us_div ul li > span:nth-child(2){
 
-        font-size: 1rem;
+        font-size: 2vmin;
 
     }
 
@@ -615,7 +636,7 @@ footer > .footer_div{
     /** Site Logo Title */
     .footer_image_section .site_logo_container .site_logo_div > span{
 
-        font-size: 11rem;
+        font-size: 18vmin;
 
     }
 
@@ -871,7 +892,7 @@ footer > .footer_div{
     /** Site Logo Div Title */
     .footer_image_section .site_logo_container .site_logo_div > span{
 
-       font-size: 4rem;
+       font-size: 17vmin;
        -webkit-text-stroke: 1px;
 
     }
