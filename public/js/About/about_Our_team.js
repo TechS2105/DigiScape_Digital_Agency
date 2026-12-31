@@ -23,7 +23,7 @@ document.querySelectorAll('.team_member_expertise_infinite_scroller_section').fo
 
 const ourTeamSwiper = new Swiper('.about_us_our_team_member_swiper_section', {
 
-    slidesPerView: 2.5,
+    slidesPerView: 1.1,
     speed: 3000,
     autoplay: true,
     spaceBetween: 10,
@@ -33,6 +33,21 @@ const ourTeamSwiper = new Swiper('.about_us_our_team_member_swiper_section', {
         delay: 2000,
         pauseOnMouseEnter: true
 
+    },
+    breakpoints: {
+
+        640: {
+            
+            slidesPerView: 1.5,
+            spaceBetween: 10
+
+        },
+        1024: {
+            
+            slidesPerView: 2.5,
+            spaceBetween: 10
+
+        }
 
     }
 

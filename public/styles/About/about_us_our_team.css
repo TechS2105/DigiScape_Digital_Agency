@@ -138,6 +138,8 @@
     align-items: flex-end;
     /* background-color: aliceblue; */
     transform: translateY(500px);
+    filter: blur(50px);
+    opacity: 0;
     transition: all 0.8s ease;
 
 }
@@ -145,6 +147,8 @@
 .about_us_our_team_member_swiper_wrapper_section .about_us_our_team_member_swiper_slider_section:hover > .member_details_info{
 
     transform: translateY(0px);
+    filter: blur(0px);
+    opacity: 1;
 
 }
 
@@ -343,6 +347,62 @@
 
     }
 
+    /** About Us Our Team Member Swiper Section */
+    .about_us_our_team_main_section .about_us_our_team_inner_section > .about_us_our_team_member_swiper_section{
+
+        height: 80vmin;
+
+    }
+
+    /** Member Name */
+    .member_details_info .member_details_inner_info > h4{
+
+        font-size: 6vmin;
+
+    }
+
+    /** Member Designation */
+    .member_details_info .member_details_inner_info > span{
+
+        font-size: 2vmin;
+        width: 500px;
+
+    }
+
+    /** Member Info */
+    .member_details_info .member_details_inner_info > p{
+
+        width: 50vmin;
+        font-size: 1.7vmin;
+
+    }
+
+    /** Member Social Link */
+    .member_details_info .member_details_inner_info > ul{
+
+        gap: 10px;
+
+    }
+
+    .member_details_info .member_details_inner_info ul li > a{
+
+        font-size: 2vmin;
+
+    }
+
+    /** Member Expertise Infinite Scroller Section  */
+    .member_details_info .member_details_inner_info > .team_member_expertise_infinite_scroller_section{
+
+        width: 60vmin;
+
+    }
+
+    .member_details_info .team_member_expertise_infinite_scroller_section .team_member_expertise_inner_infinite_scroller ul > li{
+
+        font-size: 2vmin;
+
+    }
+
 }
 
 /** Mobile View */
@@ -385,6 +445,70 @@
         width: 90%;
         font-size: 3.4vmin;
         line-height: 5vmin;
+
+    }
+
+    /** About Us Our Team Member Swiper Section */
+    .about_us_our_team_main_section .about_us_our_team_inner_section > .about_us_our_team_member_swiper_section{
+
+        height: 120vmin;
+
+    }
+
+    /** Member Image Hover Effects */
+    .about_us_our_team_member_swiper_wrapper_section .about_us_our_team_member_swiper_slider_section:hover .member_image_box > img{
+
+        transform: scale(3) translate(16vmin, 15vmin);
+        filter: grayscale() sepia(20%) brightness(70%);
+
+    }
+
+    /** Member Name */
+    .member_details_info .member_details_inner_info > h4{
+
+        font-size: 7vmin;
+
+    }
+
+    /** Member Designation */
+    .member_details_info .member_details_inner_info > span{
+
+        font-size: 3vmin;
+        width: 300px;
+
+    }
+
+    /** Member Info */
+    .member_details_info .member_details_inner_info > p{
+
+        width: 80vmin;
+        font-size: 2.8vmin;
+
+    }
+
+    /** Member Social Link */
+    .member_details_info .member_details_inner_info > ul{
+
+        gap: 10px;
+
+    }
+
+    .member_details_info .member_details_inner_info ul li > a{
+
+        font-size: 3vmin;
+
+    }
+
+    /** Member Expertise Infinite Scroller Section  */
+    .member_details_info .member_details_inner_info > .team_member_expertise_infinite_scroller_section{
+
+        width: 80vmin;
+
+    }
+
+    .member_details_info .team_member_expertise_infinite_scroller_section .team_member_expertise_inner_infinite_scroller ul > li{
+
+        font-size: 3vmin;
 
     }
 
