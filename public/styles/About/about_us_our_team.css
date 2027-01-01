@@ -52,7 +52,7 @@
 
     font-size: 100px;
     line-height: 90px;
-    width: 80%;
+    width: 90%;
     font-family: var(--font3);
     letter-spacing: 2px;
     margin-bottom: 20px;
@@ -63,7 +63,7 @@
 .about_us_our_team_info_section .about_us_our_team_inner_info_section > p{
 
     font-size: 15px;
-    width: 50%;
+    width: 55%;
     font-family: var(--font10);
 
 }
@@ -432,10 +432,11 @@
     /** Title */
     .about_us_our_team_info_section .about_us_our_team_inner_info_section > h2{
 
-        font-size: 8vmin;
+        font-size: 7vmin;
         line-height: 9vmin;
         width: 100%;
         letter-spacing: 1px;
+        margin-bottom: 0px;
 
     }
 

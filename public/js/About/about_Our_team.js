@@ -31,7 +31,7 @@ const ourTeamSwiper = new Swiper('.about_us_our_team_member_swiper_section', {
     autoplay: {
 
         delay: 2000,
-        pauseOnMouseEnter: true
+        pauseOnMouseEnter: true,
 
     },
     breakpoints: {
